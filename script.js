@@ -11,7 +11,11 @@ const DOODLE_THEMES = {
     prefix: 'VOS OBJETS PERSONNALISÉS,',
     accent: 'DU QUOTIDIEN AUX FÊTES.',
     subtitle: "En ce moment, focus sur vos cadeaux et boules de Noël gravées — et toute l'année, S'tee Coeurs Création façonne sur mesure vos créations pour naissance, mariage, maison et textile.",
-    selectValue: 'Noël'
+    cardTag: 'COLLECTION DU MOMENT',
+    cardTitle: 'Magie de Noël sur mesure',
+    cardDesc: 'Boules gravées au prénom, chaussettes de Noël et coffrets festifs en rose, doré et blanc nacré.',
+    selectValue: 'Noël',
+    snow: true
   },
   valentin: {
     badge: 'FOCUS SAINT-VALENTIN',
@@ -19,7 +23,11 @@ const DOODLE_THEMES = {
     prefix: 'VOS OBJETS PERSONNALISÉS,',
     accent: 'AVEC AMOUR.',
     subtitle: "En ce moment, focus sur la Saint-Valentin — tout en réalisant vos cadeaux de naissance, mariage, maison, textile et décoration.",
-    selectValue: 'Saint-Valentin'
+    cardTag: 'ÉDITION ROMANTIQUE',
+    cardTitle: 'Cadeaux Saint-Valentin',
+    cardDesc: 'Cadres souvenirs, duos de mugs et attentions personnalisées aux prénoms de votre moitié.',
+    selectValue: 'Saint-Valentin',
+    snow: false
   },
   paques: {
     badge: 'FOCUS PRINTEMPS & PÂQUES',
@@ -27,7 +35,11 @@ const DOODLE_THEMES = {
     prefix: 'VOS OBJETS PERSONNALISÉS,',
     accent: 'FAITS À LA MAIN.',
     subtitle: "Focus du moment sur les créations de Pâques, tout en personnalisant vos objets pour chaque événement de l'année.",
-    selectValue: 'Pâques'
+    cardTag: 'ÉDITION PRINTANIÈRE',
+    cardTitle: 'Trésors de Pâques',
+    cardDesc: 'Paniers personnalisés au prénom des enfants et décorations printanières gravées.',
+    selectValue: 'Pâques',
+    snow: false
   },
   classique: {
     badge: "L'ATELIER SUR MESURE",
@@ -35,14 +47,18 @@ const DOODLE_THEMES = {
     prefix: 'VOS OBJETS PERSONNALISÉS,',
     accent: 'FAÇONNÉS AVEC PASSION.',
     subtitle: "Chaque pièce est imaginée et personnalisée à la main selon votre thème et votre budget, avec aperçu visuel avant création.",
-    selectValue: ''
+    cardTag: 'CRÉATION ARTISANALE',
+    cardTitle: 'Un cadeau unique',
+    cardDesc: 'Aperçu visuel envoyé avant chaque création, gratuit et sans obligation d’achat.',
+    selectValue: '',
+    snow: false
   }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   const cfg = DOODLE_THEMES[THEME_ACTIF] || DOODLE_THEMES.noel;
 
-  /* 1. Mise à jour du texte saisonnier sur l'accueil si présent */
+  /* 1. Application du thème saisonnier sur l'accueil */
   const badgeEl = document.getElementById('doodleEventBadge');
   if (badgeEl) {
     badgeEl.textContent = cfg.badge;
@@ -51,9 +67,71 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('doodleHeadlinePrefix').textContent = cfg.prefix;
     document.getElementById('doodleHeadlineAccent').textContent = cfg.accent;
     document.getElementById('doodleSubtitle').textContent = cfg.subtitle;
+
+    const cardTag = document.getElementById('showcaseTag');
+    const cardTitle = document.getElementById('showcaseTitle');
+    const cardDesc = document.getElementById('showcaseDesc');
+    if (cardTag) cardTag.textContent = cfg.cardTag;
+    if (cardTitle) cardTitle.textContent = cfg.cardTitle;
+    if (cardDesc) cardDesc.textContent = cfg.cardDesc;
   }
 
-  /* 2. Menu mobile fluide (0 lag) */
+  /* 2. Animation Canvas : Flocons nacrés & paillettes dorées de Noël */
+  const canvas = document.getElementById('snowCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    const particles = [];
+    const count = window.innerWidth < 768 ? 32 : 58;
+
+    function resizeCanvas() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < count; i++) {
+      const isGold = i % 3 === 0;
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: isGold ? Math.random() * 2.4 + 1.2 : Math.random() * 3.5 + 1.8,
+        speedY: Math.random() * 0.8 + 0.35,
+        speedX: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.55 + 0.35,
+        gold: isGold
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y > height) {
+          p.y = -6;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width) p.x = 0;
+        if (p.x < 0) p.x = width;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? `rgba(197, 155, 66, ${p.alpha})`
+          : `rgba(255, 255, 255, ${p.alpha + 0.15})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+  }
+
+  /* 3. Menu mobile fluide */
   const burger = document.getElementById('burger');
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('drawerBackdrop');
@@ -71,12 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (burger) burger.addEventListener('click', () => toggleDrawer(true));
   if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
   if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') toggleDrawer(false);
   });
 
-  /* 3. Barre de recherche -> redirige vers realisations.html?q=... */
+  /* 4. Barre de recherche */
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');
   if (searchForm && searchInput) {
@@ -87,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 4. Page Réalisations : filtrage par catégorie ou recherche URL */
+  /* 5. Page Réalisations : filtrage */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const workCards = document.querySelectorAll('.product-card');
 
@@ -121,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* 5. Page Contact : pré-remplissage depuis ?theme=...&modele=... */
+  /* 6. Page Contact : pré-remplissage & confirmation auto */
   const themeSelect = document.getElementById('themeSelect');
   const autreField = document.getElementById('autre');
   const contactForm = document.getElementById('contactForm');
