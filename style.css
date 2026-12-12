@@ -512,7 +512,6 @@ main {
   align-items: center;
 }
 
-/* Halos lumineux dorés qui respirent doucement en arrière-plan */
 .hero-ambient-glow {
   position: absolute;
   border-radius: 50%;
@@ -544,7 +543,6 @@ main {
   50% { transform: scale(1.12); opacity: 1; }
 }
 
-/* Canvas de neige fine nacrée et paillettes dorées */
 .snow-canvas {
   position: absolute;
   inset: 0;
@@ -818,7 +816,7 @@ main {
 }
 
 /* ==========================================================================
-   SECTION CATÉGORIES EN MOSAÏQUE ASYMÉTRIQUE
+   SECTION CATÉGORIES EN MOSAÏQUE ASYMÉTRIQUE (PHOTOS DE FOND DES 6 UNIVERS)
    ========================================================================== */
 .section-categories {
   padding: 64px 0 74px;
@@ -878,13 +876,51 @@ main {
   box-shadow: 0 20px 42px rgba(42, 27, 32, 0.14);
 }
 
+/* --- MODIFIE TES 6 PHOTOS D'ARRIÈRE-PLAN ICI --- */
 .tile-featured {
-  background: linear-gradient(155deg, #E24977 0%, #B81F54 100%);
+  background:
+    linear-gradient(rgba(184, 31, 84, 0.62), rgba(184, 31, 84, 0.78)),
+    url("images/univers-noel.jpg") center / cover no-repeat;
   align-items: center;
   justify-content: center;
   text-align: center;
   color: var(--white);
 }
+
+.tile-enfant {
+  background:
+    linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
+    url("images/univers-enfant.jpg") center / cover no-repeat;
+  min-height: 190px;
+}
+
+.tile-mariage {
+  background:
+    linear-gradient(rgba(42, 27, 32, 0.15), rgba(42, 27, 32, 0.42)),
+    url("images/univers-mariage.jpg") center / cover no-repeat;
+  min-height: 190px;
+}
+
+.tile-maison {
+  background:
+    linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
+    url("images/univers-maison.jpg") center / cover no-repeat;
+}
+
+.tile-textile {
+  background:
+    linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
+    url("images/univers-textile.jpg") center / cover no-repeat;
+  min-height: 170px;
+}
+
+.tile-deco {
+  background:
+    linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
+    url("images/univers-deco.jpg") center / cover no-repeat;
+  min-height: 170px;
+}
+/* ----------------------------------------------- */
 
 .tile-overlay-frame {
   width: 100%;
@@ -935,12 +971,6 @@ main {
   letter-spacing: 0.12em;
   border-radius: 4px;
 }
-
-.tile-enfant { background: linear-gradient(135deg, #F8E5C8 0%, #E7C48E 100%); min-height: 190px; }
-.tile-mariage { background: linear-gradient(135deg, #4A2B36 0%, #2A161D 100%); min-height: 190px; }
-.tile-maison { background: linear-gradient(155deg, #F4D5DF 0%, #DC8EA8 100%); }
-.tile-textile { background: linear-gradient(135deg, #FBF1E4 0%, #E6CFAF 100%); min-height: 170px; }
-.tile-deco { background: linear-gradient(135deg, #F9DCE6 0%, #E5A3BA 100%); min-height: 170px; }
 
 .tile-label-box {
   background: rgba(42, 27, 32, 0.78);
