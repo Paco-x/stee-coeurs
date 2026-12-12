@@ -1,5 +1,5 @@
 /* ==========================================================================
-   S'TEE COEURS CRÉATION — MULTI-PAGES ROSE, DORÉ & BLANC NACRÉ
+   S'TEE COEURS CRÉATION — VITRINE MULTI-PAGES ROSE, DORÉ & BLANC NACRÉ
    ========================================================================== */
 :root {
   --bg-page: #FFFDFB;
@@ -89,7 +89,6 @@ main {
   gap: 20px;
 }
 
-/* Logo Médaillon Ovale */
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -142,7 +141,6 @@ main {
   margin-top: 2px;
 }
 
-/* Recherche rapide */
 .header-search {
   flex: 1;
   max-width: 440px;
@@ -222,7 +220,6 @@ main {
   background: #b18834;
 }
 
-/* Barre rose framboise de navigation */
 .header-bar {
   background: linear-gradient(90deg, var(--pink-primary) 0%, var(--pink-coral) 100%);
   color: var(--white);
@@ -294,7 +291,6 @@ main {
   background: #FFF2C6;
 }
 
-/* Bouton Burger Mobile (Apparaît dans le header supérieur sur téléphone) */
 .burger {
   display: none;
   align-items: center;
@@ -320,7 +316,7 @@ main {
 }
 
 /* ==========================================================================
-   MENU DÉROULANT MOBILE ULTRA-FLUIDE (0 LAG - ACCÉLÉRATION GPU)
+   MENU DÉROULANT MOBILE (0 LAG - ACCÉLÉRATION GPU)
    ========================================================================== */
 .drawer-backdrop {
   position: fixed;
@@ -431,7 +427,6 @@ main {
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 700;
-  background: transparent;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -484,11 +479,6 @@ main {
   color: var(--ink);
 }
 
-.drawer-cat:active {
-  background: var(--pink-primary);
-  color: var(--white);
-}
-
 .drawer-cta-btn {
   display: block;
   text-align: center;
@@ -505,33 +495,82 @@ main {
 }
 
 /* ==========================================================================
-   BANNIÈRE HERO (Tout sur mesure + Temps fort de saison)
+   BANNIÈRE HERO NOËL ANIMÉE (NEIGE NACRÉE, PAILLETTES DORÉES & GUIRLANDE)
    ========================================================================== */
-.hero-banner {
+.hero-christmas {
   position: relative;
-  min-height: 550px;
-  background: radial-gradient(circle at 20% 25%, #FFF8FB 0%, #FCE9F0 52%, #F6DCE5 100%);
-  border-bottom: 1px solid rgba(216, 46, 107, 0.12);
+  min-height: 530px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 82% 30%, rgba(239, 225, 195, 0.55) 0%, transparent 50%),
+    linear-gradient(135deg, #FFF7FA 0%, #FCE6EE 52%, #F6D8E4 100%);
+  border-bottom: 1px solid rgba(216, 46, 107, 0.14);
   overflow: hidden;
   display: flex;
   align-items: center;
+}
+
+/* Canvas de neige et particules dorées */
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Guirlande lumineuse dorée en haut du Hero */
+.garland-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garland-top svg {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+
+.bulb-glow-1 { animation: twinkle 2.4s ease-in-out infinite; }
+.bulb-glow-2 { animation: twinkle 3.1s ease-in-out infinite 0.7s; }
+.bulb-glow-3 { animation: twinkle 2.7s ease-in-out infinite 1.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.88); }
 }
 
 .hero-layout {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-top: 44px;
-  padding-bottom: 145px;
+  padding-top: 62px;
+  padding-bottom: 58px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 34px;
+  align-items: center;
 }
 
 .hero-text {
-  max-width: 650px;
   background: rgba(255, 253, 251, 0.88);
-  padding: 32px 34px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 42px rgba(59, 30, 41, 0.08);
+  padding: 36px 38px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 46px rgba(59, 30, 41, 0.08);
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .season-pill-row {
@@ -539,47 +578,50 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--bg-blush);
-  color: var(--pink-primary);
+  background: var(--pink-primary);
+  color: var(--white);
   font-family: var(--font-display);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(216, 46, 107, 0.25);
 }
 
 .hero-kicker-all {
   font-family: var(--font-display);
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--gold);
 }
 
 .hero-text h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
   font-weight: 800;
   line-height: 1.12;
   color: var(--ink);
   margin-bottom: 14px;
 }
 
-.accent-gold {
+.accent-pink {
   color: var(--pink-primary);
+  position: relative;
+  display: inline-block;
 }
 
 .hero-text p {
   font-size: 0.98rem;
   color: var(--ink-muted);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .hero-buttons {
@@ -593,22 +635,22 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--pink-coral);
+  background: linear-gradient(135deg, var(--pink-primary), var(--pink-coral));
   color: var(--white);
   text-decoration: none;
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 13px 22px;
+  padding: 13px 24px;
   border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(216, 46, 107, 0.25);
-  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 10px 24px rgba(216, 46, 107, 0.28);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-hero-primary:hover {
-  background: var(--pink-dark);
   transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(216, 46, 107, 0.36);
 }
 
 .btn-arrow {
@@ -639,38 +681,105 @@ main {
   color: var(--pink-primary);
 }
 
-/* Scène SVG des objets 3D flottants */
-.shapes-stage {
+/* Carte vitrine animée de Noël à droite du Hero */
+.hero-showcase-card {
+  background: linear-gradient(155deg, #D82E6B 0%, #B21C52 100%);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 24px 50px rgba(178, 28, 82, 0.26);
+  position: relative;
+  overflow: hidden;
+  animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Reflet lumineux doré qui traverse la carte doucement */
+.hero-showcase-card::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 242, 198, 0.22), transparent);
+  transform: rotate(25deg);
+  animation: sheenMove 6s ease-in-out infinite;
   pointer-events: none;
 }
 
-.shapes-svg {
+@keyframes sheenMove {
+  0%, 65% { left: -60%; }
+  100% { left: 135%; }
+}
+
+.showcase-inner-border {
+  border: 1.5px solid rgba(255, 242, 198, 0.55);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--white);
+}
+
+.showcase-medallion {
+  width: 118px;
+  height: 88px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--gold-light);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  background: var(--pink-primary);
+}
+
+.showcase-medallion img {
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: cover;
 }
 
-.anim-float-1 { animation: floatA 6s ease-in-out infinite; }
-.anim-float-2 { animation: floatB 7.2s ease-in-out infinite; }
-.anim-float-3 { animation: floatA 8s ease-in-out infinite reverse; }
-.anim-float-4 { animation: floatB 6.6s ease-in-out infinite; }
-.anim-float-5 { animation: floatA 7.5s ease-in-out infinite; }
-
-@keyframes floatA {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-13px); }
+.showcase-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #FFF2C6;
+  margin-bottom: 6px;
 }
 
-@keyframes floatB {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
+.showcase-inner-border h2 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.showcase-inner-border p {
+  font-size: 0.88rem;
+  opacity: 0.92;
+  margin-bottom: 18px;
+}
+
+.showcase-link {
+  display: inline-block;
+  background: var(--white);
+  color: var(--pink-primary);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+
+.showcase-link:hover {
+  transform: scale(1.04);
 }
 
 /* ==========================================================================
-   EN-TÊTE DES SOUS-PAGES (Catégories, Réalisations, Qui suis-je, Contact)
+   EN-TÊTE DES SOUS-PAGES
    ========================================================================== */
 .page-banner {
   background: linear-gradient(135deg, #FCE8EF 0%, #FBF3EA 100%);
@@ -854,7 +963,7 @@ main {
 }
 
 /* ==========================================================================
-   NOS RÉALISATIONS (Page catalogue)
+   NOS RÉALISATIONS
    ========================================================================== */
 .section-products {
   padding: 54px 0 80px;
@@ -1273,6 +1382,11 @@ main {
 
   .brand-script {
     font-size: 1.65rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    padding-top: 52px;
   }
 
   .hero-text {
