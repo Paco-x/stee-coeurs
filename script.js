@@ -261,3 +261,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const searchForm = document.getElementById("searchForm");
+  const searchInput = document.getElementById("searchInput");
+
+  // 1. Quand on valide la recherche depuis n'importe quelle page -> redirection vers realisations.html
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) return;
+      window.location.href = `realisations.html?q=${encodeURIComponent(query)}`;
+    });
+  }
+
+  // 2. Sur realisations.html : filtrage intelligent avec Fuse.js
+  const productCards = Array.from(document.querySelectorAll(".product-card"));
+  const params = new URLSearchParams(window.location.search);
+  const queryParam = params.get("q");
+
+  if (productCards.length > 0 && queryParam) {
+    if (searchInput) searchInput.value = queryParam;
+
+    // On prépare les données de chaque carte pour Fuse.js
+    const items = productCards.map((card) => ({
+      element: card,
+      title: card.querySelector("h3")?.textContent || "",
+      description: card.querySelector("p")?.textContent || "",
+      tags: card.dataset.tags || ""
+    }));
+
+    const fuse = new Fuse(items, {
+      keys: [
+        { name: "title", weight: 0.5 },
+        { name: "tags", weight: 0.3 },
+        { name: "description", weight: 0.2 }
+      ],
+      threshold: 0.4, // 0 = exact, 0.4 = tolère les fautes de frappe, 1 = tout
+      ignoreLocation: true
+    });
+
+    const results = fuse.search(queryParam);
+    const matchedElements = new Set(results.map((r) => r.item.element));
+
+    productCards.forEach((card) => {
+      card.classList.toggle("hidden-card", !matchedElements.has(card));
+    });
+  }
+});
