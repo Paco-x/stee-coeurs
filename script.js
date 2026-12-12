@@ -1,43 +1,42 @@
 /* ==========================================================================
    THÈME SAISONNIER (FAÇON GOOGLE DOODLE)
-   Changez simplement THEME_ACTIF selon la période de l'année :
    'noel' | 'valentin' | 'paques' | 'classique'
    ========================================================================== */
 const THEME_ACTIF = 'noel';
 
 const DOODLE_THEMES = {
   noel: {
-    badge: 'Édition Féerique de Noël',
-    prefix: 'Vos cadeaux de Noël,',
-    accent: 'personnalisés.',
-    subtitle: "S'tee Coeurs Création façonne à la main vos boules de Noël gravées, mugs d'hiver, textiles et décorations en rose, doré et blanc nacré.",
+    badge: 'ÉDITION FÉERIQUE DE NOËL',
+    prefix: 'CRÉATIONS DE NOËL',
+    accent: 'PERSONNALISÉES',
+    subtitle: "S'tee Coeurs Création façonne à la main vos boules de Noël gravées au prénom, coffrets souvenirs, mugs d'hiver et décorations en rose, doré et blanc nacré.",
     selectValue: 'Noël'
   },
   valentin: {
-    badge: 'Collection Saint-Valentin',
-    prefix: 'Célébrez votre amour,',
-    accent: 'sur mesure.',
+    badge: 'COLLECTION SAINT-VALENTIN',
+    prefix: 'CÉLÉBREZ VOTRE AMOUR',
+    accent: 'SUR MESURE',
     subtitle: "Cadres souvenirs, porte-clés gravés, duos de mugs et attentions romantiques personnalisées aux prénoms de votre moitié.",
     selectValue: 'Saint-Valentin'
   },
   paques: {
-    badge: 'Édition Printanière de Pâques',
-    prefix: 'Vos trésors de Pâques,',
-    accent: 'faits main.',
+    badge: 'ÉDITION PRINTANIÈRE DE PÂQUES',
+    prefix: 'VOS TRÉSORS DE PÂQUES',
+    accent: 'FAITS MAIN',
     subtitle: "Paniers personnalisés au prénom des enfants, pancartes en bois gravées et créations printanières.",
     selectValue: 'Pâques'
   },
   classique: {
-    badge: "L'Atelier S'tee Coeurs Création",
-    prefix: 'Vos objets personnalisés,',
-    accent: 'avec passion.',
-    subtitle: "Noël, naissance, mariage, maison, textile ou décoration : chaque pièce est imaginée sur mesure selon vos envies.",
+    badge: "L'ATELIER S'TEE COEURS CRÉATION",
+    prefix: 'VOS OBJETS PERSONNALISÉS',
+    accent: 'AVEC PASSION',
+    subtitle: "Noël, enfant, mariage, maison, textile ou décoration : chaque pièce est imaginée sur mesure selon vos envies.",
     selectValue: ''
   }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* 1. Application du thème Doodle actif */
+  /* 1. Application du thème saisonnier */
   const cfg = DOODLE_THEMES[THEME_ACTIF] || DOODLE_THEMES.noel;
   document.getElementById('doodleEventBadge').textContent = cfg.badge;
   document.getElementById('doodleHeadlinePrefix').textContent = cfg.prefix;
@@ -49,13 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     themeSelect.value = cfg.selectValue;
   }
 
-  /* 2. Navbar scroll effect */
-  const navbar = document.getElementById('top');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 24);
-  });
-
-  /* 3. Menu déroulant 3 tirets */
+  /* 2. Menu mobile */
   const burger = document.getElementById('burger');
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('drawerBackdrop');
@@ -75,9 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => toggleDrawer(false));
   });
 
-  /* 4. Filtrage des réalisations */
+  /* 3. Filtrage par catégorie (Mosaïque + Boutons + Drawer) */
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('.project-card');
+  const workCards = document.querySelectorAll('.product-card');
 
   function applyFilter(cat) {
     filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === cat));
@@ -91,9 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
 
-  document.querySelectorAll('.bento-card').forEach(card => {
-    card.addEventListener('click', () => {
-      applyFilter(card.dataset.filter);
+  document.querySelectorAll('.mosaic-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      applyFilter(tile.dataset.filter);
       document.getElementById('realisations').scrollIntoView({ behavior: 'smooth' });
     });
   });
@@ -106,12 +99,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* 4. Barre de recherche du header */
+  const searchForm = document.getElementById('searchForm');
+  const searchInput = document.getElementById('searchInput');
+
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const term = searchInput.value.trim().toLowerCase();
+    filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === 'all'));
+
+    workCards.forEach(card => {
+      const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      card.classList.toggle('hidden-card', term !== '' && !text.includes(term));
+    });
+
+    document.getElementById('realisations').scrollIntoView({ behavior: 'smooth' });
+  });
+
   /* 5. Pré-remplissage depuis "Personnaliser ce modèle" */
   const autreField = document.getElementById('autre');
-  document.querySelectorAll('.btn-personalize').forEach(btn => {
+  document.querySelectorAll('.btn-card-action').forEach(btn => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.themeValue;
-      const title = btn.closest('.project-info').querySelector('h3').textContent;
+      const title = btn.closest('.product-body').querySelector('h3').textContent;
       if (val) themeSelect.value = val;
       autreField.value = `Bonjour, je souhaite personnaliser le modèle « ${title} » (demande sans obligation d'achat). Mes précisions : `;
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
@@ -143,9 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
     replySubtitle.textContent = `Une confirmation automatique a été envoyée à ${email}.`;
     replyMailContent.innerHTML = `
       <p><strong>Objet :</strong> Nous avons bien reçu votre mail — S'tee Coeurs Création</p>
-      <hr style="border:none;border-top:1px solid rgba(36,21,27,0.1);margin:0.6rem 0;">
+      <hr style="border:none;border-top:1px solid rgba(42,27,32,0.1);margin:0.6rem 0;">
       <p>Bonjour <strong>${prenom} ${nom}</strong>,</p>
-      <p><strong>Nous avons bien reçu votre mail</strong> concernant votre demande sur le thème <strong>${theme}</strong> (budget indicatif : <strong>${budget}</strong>).</p>
+      <p><strong>Nous avons bien reçu votre mail</strong> concernant votre projet sur le thème <strong>${theme}</strong> (budget indicatif : <strong>${budget}</strong>).</p>
       <p><strong>Vos précisions :</strong> ${autre}<br>
       <strong>Téléphone :</strong> ${telephone}</p>
       <p style="margin-top:0.6rem;">Cette demande est sans obligation d'achat. Je reviens vers vous très rapidement avec un aperçu visuel.<br><em>S'tee Coeurs Création</em></p>
@@ -162,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.hidden = false;
   });
 
-  /* 7. Animations au scroll (exactement comme Lorano) */
+  /* 7. Animations au scroll */
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -170,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
 
   document.querySelectorAll('.reveal-scroll').forEach(el => observer.observe(el));
 });
