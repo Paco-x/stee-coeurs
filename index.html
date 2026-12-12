@@ -1,494 +1,612 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S'tee Coeurs Création — Atelier d'Objets Personnalisés</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDFB">
+  <meta name="color-scheme" content="light only">
+  <title>S'tee Coeurs Création — Objets personnalisés &amp; créations sur mesure</title>
+  <meta name="description" content="S'tee Coeurs Création imagine et personnalise vos objets pour Noël, mariage, naissance, maison, textile et décoration. Demande gratuite et sans obligation d'achat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- HEADER GLASSMORPHISM -->
-    <header class="site-header">
-        <a href="#accueil" class="brand-logo" aria-label="Accueil S'tee Coeurs Création">
-            <div class="heart-emblem" aria-hidden="true">
-                <svg viewBox="0 0 110 98" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="pinkGrad" x1="10" y1="5" x2="95" y2="90" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#EE4B84"/>
-                            <stop offset="100%" stop-color="#C6225B"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M55 92C55 92 8 61 8 30C8 14.5 20.5 4 34.5 4C43 4 50.5 8.5 55 15.5C59.5 8.5 67 4 75.5 4C89.5 4 102 14.5 102 30C102 61 55 92 55 92Z" fill="url(#pinkGrad)"/>
-                    <path d="M55 83C55 83 16 55.5 16 30C16 19 24.5 11.5 34.5 11.5C42 11.5 49 16 55 23.5C61 16 68 11.5 75.5 11.5C85.5 11.5 94 19 94 30C94 55.5 55 83 55 83Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="155 14"/>
-                </svg>
-            </div>
-            <div class="brand-text">
-                <span class="brand-script">S'tee Coeurs</span>
-                <span class="brand-sub">CRÉATION</span>
-            </div>
-        </a>
+  <!-- Navigation épurée (Architecture Lorano) -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="logo" aria-label="S'tee Coeurs Création Accueil">
+        <span class="logo-heart" aria-hidden="true">
+          <svg viewBox="0 0 110 98" width="34" height="30" fill="none">
+            <path d="M55 92C55 92 8 61 8 30C8 14.5 20.5 4 34.5 4C43 4 50.5 8.5 55 15.5C59.5 8.5 67 4 75.5 4C89.5 4 102 14.5 102 30C102 61 55 92 55 92Z" fill="#D82E6B"/>
+            <path d="M55 83C55 83 16 55.5 16 30C16 19 24.5 11.5 34.5 11.5C42 11.5 49 16 55 23.5C61 16 68 11.5 75.5 11.5C85.5 11.5 94 19 94 30C94 55.5 55 83 55 83Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="155 14"/>
+          </svg>
+        </span>
+        <span class="logo-script">S'tee Coeurs</span>
+        <span class="logo-sub">CRÉATION</span>
+        <span class="logo-dot" aria-hidden="true"></span>
+      </a>
 
-        <div class="header-actions">
-            <a href="#contact" class="btn-gold">Me contacter</a>
-            <button class="hamburger-btn" id="openMenuBtn" aria-label="Ouvrir le menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#univers">Catégories</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#qui-suis-je">Qui suis-je</a>
+        <a href="#contact">Devis gratuit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#realisations" class="btn-ghost">Réalisations</a>
+        <a href="#contact" class="btn-gold">Me contacter</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu déroulant 3 tirets -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="nav-drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="drawer-brand">S'tee Coeurs</span>
+      <button class="drawer-close" id="closeDrawer" aria-label="Fermer le menu">&times;</button>
+    </div>
+
+    <div class="drawer-group">
+      <span class="drawer-label">Navigation</span>
+      <a href="#hero" class="drawer-item">Accueil &amp; Collection du moment</a>
+      <a href="#univers" class="drawer-item">Catégories d'environnement</a>
+      <a href="#realisations" class="drawer-item">Nos Réalisations</a>
+      <a href="#qui-suis-je" class="drawer-item">Qui suis-je ?</a>
+      <a href="#contact" class="drawer-item">Contact &amp; Demande sur mesure</a>
+    </div>
+
+    <div class="drawer-group">
+      <span class="drawer-label">Catégories d'environnement</span>
+      <div class="drawer-pills">
+        <button type="button" class="drawer-cat" data-cat="noel">Noël</button>
+        <button type="button" class="drawer-cat" data-cat="enfant">Enfant</button>
+        <button type="button" class="drawer-cat" data-cat="mariage">Mariage</button>
+        <button type="button" class="drawer-cat" data-cat="maison">Maison</button>
+        <button type="button" class="drawer-cat" data-cat="textile">Textile</button>
+        <button type="button" class="drawer-cat" data-cat="decorations">Décorations</button>
+      </div>
+    </div>
+
+    <a href="#contact" class="btn-pill btn-full">Me contacter</a>
+  </aside>
+
+  <main>
+    <!-- 1ÈRE PAGE PANNEAU : HERO & SCÈNE D'OBJETS 3D CLAY FLOTTANTS (FAÇON GOOGLE DOODLE) -->
+    <section class="hero" id="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <!-- Badge événementiel Google Doodle -->
+        <div class="hero-badges reveal-up" style="--d:0s">
+          <span class="badge-pill">
+            <span class="dot dot-pink"></span> <span id="doodleEventBadge">Édition Féerique de Noël</span>
+          </span>
+          <span class="badge-plus">+</span>
+          <span class="badge-pill">
+            <span class="dot dot-gold"></span> Sur mesure
+          </span>
         </div>
-    </header>
 
-    <!-- MENU DÉROULANT 3 TIRETS -->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-    <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
-        <div class="drawer-header">
-            <span class="drawer-title">Menu</span>
-            <button class="close-drawer" id="closeMenuBtn" aria-label="Fermer le menu">&times;</button>
+        <h1 class="hero-title reveal-up" style="--d:0.12s">
+          <span class="sparkle sparkle-left" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26"><path d="M14 2C14 9 19 14 26 14C19 14 14 19 14 26C14 19 9 14 2 14C9 14 14 9 14 2Z" fill="none" stroke="#C59B42" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <span id="doodleHeadlinePrefix">Vos cadeaux de Noël,</span>
+          <span class="highlight-word">
+            <span id="doodleHeadlineAccent">personnalisés.</span>
+            <svg class="hand-underline" viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 12 C75 4, 185 3, 256 9" stroke="#D82E6B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M45 18 C110 13, 190 12, 238 16" stroke="#C59B42" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>
+            </svg>
+          </span>
+          <span class="sparkle sparkle-right" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24"><path d="M14 2C14 9 19 14 26 14C19 14 14 19 14 26C14 19 9 14 2 14C9 14 14 9 14 2Z" fill="none" stroke="#D82E6B" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </span>
+        </h1>
+
+        <p class="hero-sub reveal-up" id="doodleSubtitle" style="--d:0.24s">
+          S'tee Coeurs Création façonne à la main vos boules de Noël gravées, mugs d'hiver, textiles et décorations en rose, doré et blanc nacré.
+        </p>
+
+        <div class="hero-cta reveal-up" style="--d:0.35s">
+          <a href="#contact" class="btn-pill btn-lg">Personnaliser un objet</a>
+          <span class="hero-note">Aperçu visuel avant création · Sans obligation d'achat</span>
+        </div>
+      </div>
+
+      <!-- Scène d'objets 3D clay flottants (Palette Rose Framboise, Rose Poudré, Or Brossé & Blanc Nacré) -->
+      <div class="shapes-stage" id="shapesStage" aria-hidden="true">
+        <svg class="shapes-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <!-- Dégradés 3D "Clay" dans la palette Rose, Doré et Blanc Nacré -->
+            <radialGradient id="clayPink" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FF8CB6"/>
+              <stop offset="58%" stop-color="#E03875"/>
+              <stop offset="100%" stop-color="#9E1949"/>
+            </radialGradient>
+            <radialGradient id="clayBlush" cx="30%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#FAD3E1"/>
+              <stop offset="100%" stop-color="#DC8AA8"/>
+            </radialGradient>
+            <radialGradient id="clayGold" cx="35%" cy="25%" r="70%">
+              <stop offset="0%" stop-color="#FFF2C6"/>
+              <stop offset="58%" stop-color="#D4AC54"/>
+              <stop offset="100%" stop-color="#946D20"/>
+            </radialGradient>
+            <radialGradient id="clayPearl" cx="35%" cy="25%" r="70%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#F7EFE4"/>
+              <stop offset="100%" stop-color="#D9C6AA"/>
+            </radialGradient>
+            <radialGradient id="clayRoseGold" cx="35%" cy="25%" r="70%">
+              <stop offset="0%" stop-color="#FFD9E4"/>
+              <stop offset="60%" stop-color="#E496A8"/>
+              <stop offset="100%" stop-color="#AD5B6F"/>
+            </radialGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#3B1E29" flood-opacity="0.16"/>
+            </filter>
+          </defs>
+
+          <!-- Étoile 3D Dorée (Haut Gauche) -->
+          <g transform="translate(210, 110)" filter="url(#softShadow)">
+            <g class="anim-float-1">
+              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(15)"/>
+              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(75)"/>
+              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(135)"/>
+              <circle cx="0" cy="0" r="24" fill="url(#clayGold)"/>
+            </g>
+          </g>
+
+          <!-- Arche Rose Poudré (Bas Gauche) -->
+          <g transform="translate(110, 360)" filter="url(#softShadow)">
+            <g class="anim-float-2">
+              <rect x="-110" y="-130" width="220" height="260" rx="58" fill="none" stroke="url(#clayBlush)" stroke-width="46"/>
+              <rect x="-55" y="-75" width="110" height="150" rx="32" fill="none" stroke="url(#clayBlush)" stroke-width="32"/>
+            </g>
+          </g>
+
+          <!-- Sphère Rose Framboise (Coin Bas Gauche) -->
+          <g transform="translate(85, 490)" filter="url(#softShadow)">
+            <g class="anim-float-3">
+              <circle cx="0" cy="0" r="95" fill="url(#clayPink)"/>
+              <circle cx="65" cy="-55" r="26" fill="url(#clayGold)"/>
+            </g>
+          </g>
+
+          <!-- Croix / Flocon Doré 3D (Centre Gauche) -->
+          <g transform="translate(435, 390)" filter="url(#softShadow)">
+            <g class="anim-float-4">
+              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(-28)"/>
+              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(32)"/>
+              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(92)"/>
+              <circle cx="0" cy="0" r="34" fill="url(#clayGold)"/>
+            </g>
+          </g>
+
+          <!-- Dôme Blanc Nacré & Or (Centre) -->
+          <g transform="translate(615, 465)" filter="url(#softShadow)">
+            <g class="anim-float-5">
+              <ellipse cx="0" cy="20" rx="145" ry="95" fill="url(#clayPearl)"/>
+              <ellipse cx="0" cy="-25" rx="85" ry="52" fill="url(#clayPearl)"/>
+              <ellipse cx="0" cy="-32" rx="34" ry="18" fill="url(#clayGold)"/>
+            </g>
+          </g>
+
+          <!-- Sculpture Cœur / Médaillon Rose Framboise (Centre Droit) -->
+          <g transform="translate(865, 435)" filter="url(#softShadow)">
+            <g class="anim-float-2">
+              <circle cx="0" cy="15" r="115" fill="url(#clayPink)"/>
+              <rect x="-140" y="-10" width="280" height="54" rx="27" fill="url(#clayRoseGold)" transform="rotate(-12)"/>
+              <ellipse cx="-14" cy="-95" rx="44" ry="26" fill="url(#clayPink)"/>
+              <ellipse cx="-14" cy="-98" rx="20" ry="10" fill="#FDEBC8"/>
+            </g>
+          </g>
+
+          <!-- Anneau Doré + Tore Rose + Perles Nacré (Droite) -->
+          <g transform="translate(1135, 330)" filter="url(#softShadow)">
+            <g class="anim-float-3">
+              <ellipse cx="0" cy="55" rx="125" ry="52" fill="none" stroke="url(#clayGold)" stroke-width="34"/>
+              <g class="anim-float-1" transform="translate(25, -75)">
+                <ellipse cx="0" cy="0" rx="68" ry="34" fill="none" stroke="url(#clayPink)" stroke-width="28"/>
+                <circle cx="-18" cy="-42" r="20" fill="url(#clayPearl)"/>
+                <circle cx="18" cy="-40" r="20" fill="url(#clayPearl)"/>
+                <circle cx="0" cy="-62" r="22" fill="url(#clayPearl)"/>
+                <circle cx="0" cy="-28" r="22" fill="url(#clayPearl)"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Étoile Rose Poudré (Haut Droite) -->
+          <g transform="translate(1335, 165)" filter="url(#softShadow)">
+            <g class="anim-float-4">
+              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(-12)"/>
+              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(48)"/>
+              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(108)"/>
+              <circle cx="0" cy="0" r="28" fill="url(#clayRoseGold)"/>
+            </g>
+          </g>
+
+          <!-- Bloc Blanc Nacré & Or (Bas Droite) -->
+          <g transform="translate(1310, 445)" filter="url(#softShadow)">
+            <g class="anim-float-5">
+              <rect x="-110" y="-110" width="220" height="220" rx="44" fill="url(#clayBlush)" transform="rotate(14)"/>
+              <rect x="-75" y="-135" width="150" height="150" rx="34" fill="url(#clayPearl)" transform="rotate(14)"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- BANDEAU DÉFILANT -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Créations sur mesure</span><i class="m-pink">✦</i>
+        <span>Noël &amp; Fêtes</span><i class="m-gold">✦</i>
+        <span>Mariage &amp; Naissance</span><i class="m-rose">✦</i>
+        <span>Maison &amp; Décorations</span><i class="m-pink">✦</i>
+        <span>Textiles personnalisés</span><i class="m-gold">✦</i>
+        <span>Aperçu avant création</span><i class="m-rose">✦</i>
+        <span>Créations sur mesure</span><i class="m-pink">✦</i>
+        <span>Noël &amp; Fêtes</span><i class="m-gold">✦</i>
+        <span>Mariage &amp; Naissance</span><i class="m-rose">✦</i>
+        <span>Maison &amp; Décorations</span><i class="m-pink">✦</i>
+        <span>Textiles personnalisés</span><i class="m-gold">✦</i>
+        <span>Aperçu avant création</span><i class="m-rose">✦</i>
+      </div>
+    </div>
+
+    <!-- SECTION 2 : CATÉGORIES D'ENVIRONNEMENT (Bento Grid colorée) -->
+    <section class="section colored-section" id="univers">
+      <div class="blob blob-pink" aria-hidden="true"></div>
+      <div class="blob blob-gold" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="eyebrow">Catégories d'environnement</span>
+          <h2>Un univers pensé pour chaque moment précieux.</h2>
+          <p>Cliquez sur une catégorie pour explorer les réalisations correspondantes et composer votre cadeau sur mesure.</p>
         </div>
 
-        <nav class="drawer-nav">
-            <ul>
-                <li><a href="#accueil" class="drawer-link">Accueil & Collection du moment</a></li>
-                <li><a href="#univers" class="drawer-link">Catégories d'environnement</a></li>
-                <li><a href="#realisations" class="drawer-link">Nos Réalisations</a></li>
-                <li><a href="#qui-suis-je" class="drawer-link">Qui suis-je ?</a></li>
-                <li><a href="#contact" class="drawer-link">Contact & Devis sur mesure</a></li>
-            </ul>
-        </nav>
-
-        <div class="drawer-divider"></div>
-
-        <div class="drawer-section">
-            <h4>Catégories d'environnement</h4>
-            <div class="drawer-tags">
-                <button type="button" class="drawer-cat-btn" data-cat="noel">Noël</button>
-                <button type="button" class="drawer-cat-btn" data-cat="enfant">Enfant</button>
-                <button type="button" class="drawer-cat-btn" data-cat="mariage">Mariage</button>
-                <button type="button" class="drawer-cat-btn" data-cat="maison">Maison</button>
-                <button type="button" class="drawer-cat-btn" data-cat="textile">Textile</button>
-                <button type="button" class="drawer-cat-btn" data-cat="decorations">Décorations</button>
+        <div class="bento-grid">
+          <!-- 1. Noël -->
+          <article class="bento-card card-blush span-4 reveal-scroll" data-filter="noel" style="--delay:0.05s">
+            <div>
+              <div class="card-tag tag-pink">01 · Noël</div>
+              <h3>Magie de Noël</h3>
+              <p>Boules de Noël gravées au prénom, chaussettes brodées, plaques pour le Père Noël et coffrets festifs.</p>
             </div>
+            <span class="bento-action">Voir les créations Noël →</span>
+          </article>
+
+          <!-- 2. Enfant -->
+          <article class="bento-card card-pearl span-4 reveal-scroll" data-filter="enfant" style="--delay:0.12s">
+            <div>
+              <div class="card-tag tag-gold">02 · Enfant</div>
+              <h3>Naissance &amp; Enfance</h3>
+              <p>Coffrets souvenirs, veilleuses nominatives, protège-carnets de santé et cadeaux de baptême.</p>
+            </div>
+            <span class="bento-action">Voir les créations Enfant →</span>
+          </article>
+
+          <!-- 3. Mariage -->
+          <article class="bento-card card-dark span-4 reveal-scroll" data-filter="mariage" style="--delay:0.18s">
+            <div>
+              <div class="card-tag tag-gold-dark">03 · Mariage</div>
+              <h3>Mariage &amp; Union</h3>
+              <p>Porte-alliances fleuris, cintres gravés, marque-places et cadeaux d'invités élégants.</p>
+            </div>
+            <span class="bento-action light-link">Voir les créations Mariage →</span>
+          </article>
+
+          <!-- 4. Maison -->
+          <article class="bento-card card-gold-soft span-4 reveal-scroll" data-filter="maison" style="--delay:0.24s">
+            <div>
+              <div class="card-tag tag-pink">04 · Maison</div>
+              <h3>Art de vivre &amp; Maison</h3>
+              <p>Mugs personnalisés, gourdes isothermes, dessous de verre et ardoises gravées.</p>
+            </div>
+            <span class="bento-action">Voir les créations Maison →</span>
+          </article>
+
+          <!-- 5. Textile -->
+          <article class="bento-card card-blush span-4 reveal-scroll" data-filter="textile" style="--delay:0.30s">
+            <div>
+              <div class="card-tag tag-gold">05 · Textile</div>
+              <h3>Textiles &amp; Accessoires</h3>
+              <p>Tote bags en coton épais, coussins doux, trousses et tabliers personnalisés.</p>
+            </div>
+            <span class="bento-action">Voir les créations Textile →</span>
+          </article>
+
+          <!-- 6. Décorations -->
+          <article class="bento-card card-pearl span-4 reveal-scroll" data-filter="decorations" style="--delay:0.36s">
+            <div>
+              <div class="card-tag tag-pink">06 · Décorations</div>
+              <h3>Décorations d'intérieur</h3>
+              <p>Médaillons ovales moulurés, plaques de porte, cadres fleuris et créations murales.</p>
+            </div>
+            <span class="bento-action">Voir les Décorations →</span>
+          </article>
         </div>
-    </aside>
+      </div>
+    </section>
 
-    <!-- 1ÈRE PAGE PANNEAU : SCÈNE 3D FLOTTANTE & BANNIÈRE ÉVÉNEMENTIELLE -->
-    <main id="accueil">
-        <section class="hero-stage" id="heroStage">
-            <!-- OBJETS 3D SCULPTÉS EN CSS AVEC PARALLAXE -->
-            <div class="scene-3d-layer" aria-hidden="true">
-                <!-- Anneau doré métallique 3D -->
-                <div class="obj-3d ring-gold" data-depth="24"></div>
-                <!-- Sphère nacrée rose poudré 3D -->
-                <div class="obj-3d sphere-pearl" data-depth="-18"></div>
-                <!-- Prisme verre dépoli 3D -->
-                <div class="obj-3d glass-prism" data-depth="15"></div>
-                <!-- Perle dorée flottante -->
-                <div class="obj-3d bead-gold" data-depth="-28"></div>
-                <!-- Cœur sculpté 3D rose framboise -->
-                <div class="obj-3d heart-3d" data-depth="20">
-                    <div class="heart-3d-shape"></div>
-                </div>
-            </div>
+    <!-- SECTION 3 : NOS RÉALISATIONS (Cartes style Portfolio Lorano) -->
+    <section class="section colored-section" id="realisations">
+      <div class="blob blob-rose" aria-hidden="true"></div>
+      <div class="blob blob-cream" aria-hidden="true"></div>
 
-            <div class="hero-container">
-                <div class="hero-copy">
-                    <div class="edition-pill" id="doodleBadge">
-                        <span class="pill-dot"></span>
-                        <span id="doodleBadgeText">Collection Féerique de Noël</span>
-                    </div>
-
-                    <h1 class="hero-title" id="doodleTitle">
-                        Offrez la magie d'un cadeau unique sous le sapin
-                    </h1>
-
-                    <p class="hero-subtitle" id="doodleSubtitle">
-                        Boules de Noël gravées, chaussettes personnalisées, mugs d'hiver et décorations artisanales façonnés avec délicatesse dans notre atelier.
-                    </p>
-
-                    <div class="hero-cta-group">
-                        <a href="#contact" class="btn-primary">Personnaliser mon objet</a>
-                        <a href="#realisations" class="btn-glass">Explorer les créations</a>
-                    </div>
-                </div>
-
-                <!-- OBJET CENTRAL 3D INTERACTIF : MÉDAILLON D'ATELIER EN VOLUME -->
-                <div class="hero-showcase">
-                    <div class="medallion-3d-card tilt-surface" id="heroMedallion">
-                        <div class="medallion-shine"></div>
-                        <div class="medallion-rim">
-                            <div class="medallion-core">
-                                <span class="medallion-season" id="plaqueEdition">ÉDITION DE NOËL</span>
-                                <span class="medallion-script">S'tee Coeurs</span>
-                                <div class="medallion-rule">
-                                    <span></span>
-                                    <em>Création</em>
-                                    <span></span>
-                                </div>
-                                <div class="medallion-emblem" id="plaqueMotif"></div>
-                            </div>
-                        </div>
-                        <!-- Carte flottante secondaire -->
-                        <div class="floating-chip chip-top">
-                            <span class="chip-dot"></span>
-                            <span>Fait main & Sur mesure</span>
-                        </div>
-                        <div class="floating-chip chip-bottom">
-                            <span>Aperçu visuel avant fabrication</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CATÉGORIES D'ENVIRONNEMENT -->
-        <section id="univers" class="section-block">
-            <div class="section-header">
-                <span class="section-kicker">Univers de l'atelier</span>
-                <h2>Catégories d'environnement</h2>
-                <p>Sélectionnez un univers pour découvrir nos idées de personnalisation et filtrer nos créations.</p>
-            </div>
-
-            <div class="categories-grid">
-                <article class="category-card tilt-surface" data-filter="noel">
-                    <div class="card-orb orb-noel">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Noël</h3>
-                    <p>Boules gravées, bottes de Noël brodées, plaques pour le Père Noël et coffrets festifs.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-
-                <article class="category-card tilt-surface" data-filter="enfant">
-                    <div class="card-orb orb-enfant">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Enfant</h3>
-                    <p>Cadeaux de naissance, veilleuses nominatives, boîtes à souvenirs et protège-carnets.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-
-                <article class="category-card tilt-surface" data-filter="mariage">
-                    <div class="card-orb orb-mariage">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Mariage</h3>
-                    <p>Porte-alliances fleuris, cintres gravés, marque-places et cadeaux d'invités raffinés.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-
-                <article class="category-card tilt-surface" data-filter="maison">
-                    <div class="card-orb orb-maison">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Maison</h3>
-                    <p>Mugs personnalisés, gourdes, dessous de verre, ardoises gravées et art de la table.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-
-                <article class="category-card tilt-surface" data-filter="textile">
-                    <div class="card-orb orb-textile">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Textile</h3>
-                    <p>Tote bags en coton épais, coussins doux, trousses, tabliers et textiles personnalisés.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-
-                <article class="category-card tilt-surface" data-filter="decorations">
-                    <div class="card-orb orb-deco">
-                        <div class="orb-inner"></div>
-                    </div>
-                    <h3>Décorations</h3>
-                    <p>Médaillons muraux, plaques de porte, cadres fleuris et créations décoratives sur mesure.</p>
-                    <span class="cat-link">Voir les créations</span>
-                </article>
-            </div>
-        </section>
-
-        <!-- RÉALISATIONS -->
-        <section id="realisations" class="section-block alt-surface">
-            <div class="section-header">
-                <span class="section-kicker">Savoir-faire artisanal</span>
-                <h2>Nos Réalisations</h2>
-                <p>Survolez chaque création pour admirer les finitions et lancez votre demande sur mesure en un clic.</p>
-            </div>
-
-            <div class="filter-bar" role="group" aria-label="Filtrer les réalisations">
-                <button type="button" class="filter-btn active" data-filter="all">Tout voir</button>
-                <button type="button" class="filter-btn" data-filter="noel">Noël</button>
-                <button type="button" class="filter-btn" data-filter="enfant">Enfant</button>
-                <button type="button" class="filter-btn" data-filter="mariage">Mariage</button>
-                <button type="button" class="filter-btn" data-filter="maison">Maison</button>
-                <button type="button" class="filter-btn" data-filter="textile">Textile</button>
-                <button type="button" class="filter-btn" data-filter="decorations">Décorations</button>
-            </div>
-
-            <div class="gallery-grid" id="galleryGrid">
-                <!-- Carte 1 : Boule de Noël 3D -->
-                <article class="work-card tilt-surface" data-category="noel">
-                    <div class="work-stage">
-                        <span class="work-tag">Noël</span>
-                        <div class="obj-bauble">
-                            <div class="bauble-cap"></div>
-                            <div class="bauble-sphere">
-                                <span>Noël</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Boule de Noël Prénom & Dorure</h3>
-                        <p>Ornement nacré avec calligraphie rose framboise, finitions dorées et ruban satin.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Noël">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-
-                <!-- Carte 2 : Coffret Enfant 3D -->
-                <article class="work-card tilt-surface" data-category="enfant">
-                    <div class="work-stage">
-                        <span class="work-tag">Enfant</span>
-                        <div class="obj-keepsake">
-                            <div class="keepsake-lid"></div>
-                            <div class="keepsake-box">
-                                <div class="keepsake-seal"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Coffret Souvenir de Naissance</h3>
-                        <p>Écrin en bois gravé au prénom de bébé avec date, heure, poids et taille de naissance.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Enfant / Naissance">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-
-                <!-- Carte 3 : Alliances 3D -->
-                <article class="work-card tilt-surface" data-category="mariage">
-                    <div class="work-stage">
-                        <span class="work-tag">Mariage</span>
-                        <div class="obj-rings">
-                            <div class="wedding-ring ring-left"></div>
-                            <div class="wedding-ring ring-right"></div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Porte-Alliances Floral & Doré</h3>
-                        <p>Médaillon en bois clair et fleurs séchées avec initiales des mariés et date d'union.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Mariage / PACS">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-
-                <!-- Carte 4 : Mug Céramique 3D -->
-                <article class="work-card tilt-surface" data-category="maison">
-                    <div class="work-stage">
-                        <span class="work-tag">Maison</span>
-                        <div class="obj-mug">
-                            <div class="mug-body">
-                                <div class="mug-heart"></div>
-                            </div>
-                            <div class="mug-handle"></div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Duo de Mugs & Dessous de Verre</h3>
-                        <p>Tasses en céramique blanche personnalisées accompagnées de leurs sous-verres assortis.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Maison">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-
-                <!-- Carte 5 : Tote Bag & Coussin 3D -->
-                <article class="work-card tilt-surface" data-category="textile">
-                    <div class="work-stage">
-                        <span class="work-tag">Textile</span>
-                        <div class="obj-cushion">
-                            <div class="cushion-piping">
-                                <span>Atelier</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Tote Bag & Coussin Personnalisé</h3>
-                        <p>Coton épais naturel avec typographie délicate, illustration florale et message tendre.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Textile">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-
-                <!-- Carte 6 : Médaillon Mural 3D -->
-                <article class="work-card tilt-surface" data-category="decorations">
-                    <div class="work-stage">
-                        <span class="work-tag">Décorations</span>
-                        <div class="obj-plaque-mini">
-                            <div class="plaque-mini-inner">
-                                <span>S'tee</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="work-body">
-                        <h3>Médaillon Décoratif d'Intérieur</h3>
-                        <p>Plaque ovale moulurée aux nuances rose poudré, ivoire nacré et finitions dorées.</p>
-                        <button type="button" class="btn-personalize" data-theme-value="Décorations">Je souhaite personnaliser cet objet</button>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- QUI SUIS-JE (TEXTE + PHOTO) -->
-        <section id="qui-suis-je" class="section-block">
-            <div class="about-container">
-                <div class="about-photo-frame">
-                    <div class="photo-placeholder">
-                        <div class="photo-inner">
-                            <div class="lens-ring"></div>
-                            <p>Votre portrait dans l'atelier</p>
-                            <small>Remplacez ce cadre par votre photo (<code>atelier.jpg</code>)</small>
-                        </div>
-                    </div>
-                    <div class="gold-badge-float">Création artisanale française</div>
-                </div>
-
-                <div class="about-text">
-                    <span class="section-kicker">L'âme de l'atelier</span>
-                    <h2>Qui suis-je ?</h2>
-                    <p class="lead-text">
-                        Bienvenue chez <strong>S'tee Coeurs Création</strong>, un univers délicat où chaque détail compte pour transformer un objet du quotidien en un souvenir inoubliable.
-                    </p>
-                    <p>
-                        Passionnée par les travaux manuels, la personnalisation et les belles matières, j'imagine et réalise pour vous des créations sur mesure pour célébrer les moments précieux de la vie : Noël, une naissance, un mariage, ou simplement l'envie d'offrir un cadeau qui a du sens.
-                    </p>
-                    <p>
-                        Avant chaque fabrication, je vous propose un aperçu visuel afin que votre création corresponde exactement à vos attentes, dans le respect de votre budget et de vos envies.
-                    </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <strong>100 % Sur mesure</strong>
-                            <span>Adapté à votre thème</span>
-                        </div>
-                        <div class="highlight-item">
-                            <strong>Aperçu visuel</strong>
-                            <span>Validation avant création</span>
-                        </div>
-                        <div class="highlight-item">
-                            <strong>Sans engagement</strong>
-                            <span>Échange libre et bienveillant</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BOUTON CONTACT & FORMULAIRE AVEC RÉPONSE AUTOMATIQUE -->
-        <section id="contact" class="section-block contact-section">
-            <div class="section-header">
-                <span class="section-kicker">Donnons vie à votre projet</span>
-                <h2>Contact & Demande sur mesure</h2>
-                <p>Décrivez votre envie ci-dessous. L'envoi de ce formulaire est gratuit et <strong>sans obligation d'achat</strong>.</p>
-            </div>
-
-            <div class="contact-wrapper">
-                <form id="customContactForm" class="styled-form" novalidate>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="themeSelect">Thème souhaité *</label>
-                            <select id="themeSelect" name="theme" required>
-                                <option value="" disabled selected>-- Choisissez un thème --</option>
-                                <option value="Noël">Noël</option>
-                                <option value="Saint-Valentin">Saint-Valentin</option>
-                                <option value="Pâques">Pâques</option>
-                                <option value="Enfant / Naissance">Enfant / Naissance</option>
-                                <option value="Mariage / PACS">Mariage / PACS</option>
-                                <option value="Maison">Maison</option>
-                                <option value="Textile">Textile</option>
-                                <option value="Décorations">Décorations</option>
-                                <option value="Autre">Autre (préciser ci-dessous)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="budgetSelect">Budget indicatif *</label>
-                            <select id="budgetSelect" name="budget" required>
-                                <option value="" disabled selected>-- Sélectionnez votre budget --</option>
-                                <option value="Moins de 15 €">Moins de 15 €</option>
-                                <option value="15 € à 30 €">15 € à 30 €</option>
-                                <option value="30 € à 50 €">30 € à 50 €</option>
-                                <option value="50 € à 100 €">50 € à 100 €</option>
-                                <option value="Plus de 100 €">Plus de 100 €</option>
-                                <option value="À définir ensemble">À définir ensemble</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="firstName">Prénom *</label>
-                            <input type="text" id="firstName" name="prenom" placeholder="Votre prénom" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="lastName">Nom *</label>
-                            <input type="text" id="lastName" name="nom" placeholder="Votre nom" required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="emailInput">Adresse e-mail *</label>
-                            <input type="email" id="emailInput" name="email" placeholder="exemple@domaine.fr" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phoneInput">Téléphone *</label>
-                            <input type="tel" id="phoneInput" name="telephone" placeholder="06 12 34 56 78" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="otherDetails">Autre * <span class="label-note">(préciser sans obligation d'achat)</span></label>
-                        <textarea id="otherDetails" name="autre" rows="4" placeholder="Précisez votre idée, les prénoms à inscrire, les couleurs souhaitées ou la date de l'événement (sans obligation d'achat)..." required></textarea>
-                    </div>
-
-                    <p class="form-disclaimer">
-                        * Votre demande est transmise directement par e-mail à l'atelier et ne constitue ni une commande ferme ni un engagement d'achat.
-                    </p>
-
-                    <button type="submit" class="btn-primary btn-submit">Envoyer ma demande par mail</button>
-                </form>
-
-                <!-- CONFIRMATION + APERÇU RÉPONSE AUTOMATIQUE -->
-                <div id="autoReplyBox" class="auto-reply-card" hidden>
-                    <div class="reply-status-badge">Demande transmise par e-mail</div>
-                    <h3>Nous avons bien reçu votre mail</h3>
-                    <p id="replyGreeting"></p>
-                    <div class="email-preview">
-                        <div class="email-preview-header">
-                            <span><strong>De :</strong> S'tee Coeurs Création &lt;atelier@steecoeurs-creation.fr&gt;</span>
-                            <span><strong>Objet :</strong> Nous avons bien reçu votre mail — S'tee Coeurs Création</span>
-                        </div>
-                        <div class="email-preview-body" id="emailPreviewBody"></div>
-                    </div>
-                    <button type="button" id="resetFormBtn" class="btn-outline">Faire une nouvelle demande</button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- PIED DE PAGE -->
-    <footer class="site-footer">
-        <div class="footer-brand">
-            <span class="footer-script">S'tee Coeurs Création</span>
-            <p>Objets personnalisés & créations artisanales — Rose, Doré & Blanc</p>
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="eyebrow eyebrow-gold">Atelier artisanal</span>
+          <h2>Nos Réalisations</h2>
+          <p>Filtrez par univers et sélectionnez un modèle pour lancer votre demande personnalisée sans obligation d'achat.</p>
         </div>
-        <div class="footer-links">
-            <a href="#accueil">Accueil</a>
-            <a href="#univers">Catégories</a>
-            <a href="#realisations">Réalisations</a>
-            <a href="#qui-suis-je">Qui suis-je</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <p class="footer-copy">© 2026 S'tee Coeurs Création — Tous droits réservés.</p>
-    </footer>
 
-    <script src="script.js"></script>
+        <div class="filter-bar" role="group" aria-label="Filtrer les réalisations">
+          <button type="button" class="filter-btn active" data-filter="all">Tout voir</button>
+          <button type="button" class="filter-btn" data-filter="noel">Noël</button>
+          <button type="button" class="filter-btn" data-filter="enfant">Enfant</button>
+          <button type="button" class="filter-btn" data-filter="mariage">Mariage</button>
+          <button type="button" class="filter-btn" data-filter="maison">Maison</button>
+          <button type="button" class="filter-btn" data-filter="textile">Textile</button>
+          <button type="button" class="filter-btn" data-filter="decorations">Décorations</button>
+        </div>
+
+        <div class="projects-grid" id="galleryGrid">
+          <article class="project-card card-tint-pink reveal-scroll" data-category="noel" style="--delay:0.05s">
+            <div class="project-visual vis-noel">
+              <div class="vis-badge">Noël</div>
+              <div class="vis-card">
+                <strong>Boule de Noël Prénom</strong>
+                <span>Finition nacrée, écriture rose &amp; ruban doré</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Boule de Noël Gravée</h3>
+              <p>Ornement personnalisé au prénom de chaque membre de la famille avec dorure fine.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Noël">Personnaliser ce modèle</button>
+            </div>
+          </article>
+
+          <article class="project-card card-tint-gold reveal-scroll" data-category="enfant" style="--delay:0.12s">
+            <div class="project-visual vis-enfant">
+              <div class="vis-badge">Enfant</div>
+              <div class="vis-card">
+                <strong>Coffret Souvenir Naissance</strong>
+                <span>Bois clair gravé · Prénom, date &amp; poids</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Coffret de Naissance</h3>
+              <p>Écrin sur mesure pour conserver les premiers souvenirs de bébé avec délicatesse.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Enfant / Naissance">Personnaliser ce modèle</button>
+            </div>
+          </article>
+
+          <article class="project-card card-tint-pearl reveal-scroll" data-category="mariage" style="--delay:0.18s">
+            <div class="project-visual vis-mariage">
+              <div class="vis-badge">Mariage</div>
+              <div class="vis-card">
+                <strong>Porte-Alliances Fleuri</strong>
+                <span>Initiales des mariés &amp; fleurs séchées</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Porte-Alliances Sur Mesure</h3>
+              <p>Médaillon gravé accompagné de fleurs séchées dans vos teintes de cérémonie.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Mariage / PACS">Personnaliser ce modèle</button>
+            </div>
+          </article>
+
+          <article class="project-card card-tint-pink reveal-scroll" data-category="maison" style="--delay:0.24s">
+            <div class="project-visual vis-maison">
+              <div class="vis-badge">Maison</div>
+              <div class="vis-card">
+                <strong>Duo de Mugs &amp; Sous-verres</strong>
+                <span>Céramique blanche &amp; typographie dorée</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Mugs &amp; Art de la Table</h3>
+              <p>Tasses personnalisées avec prénom ou message doux et dessous de verre assortis.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Maison">Personnaliser ce modèle</button>
+            </div>
+          </article>
+
+          <article class="project-card card-tint-gold reveal-scroll" data-category="textile" style="--delay:0.30s">
+            <div class="project-visual vis-textile">
+              <div class="vis-badge">Textile</div>
+              <div class="vis-card">
+                <strong>Tote Bag &amp; Coussin Doux</strong>
+                <span>Coton épais naturel &amp; motif floral</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Textiles Personnalisés</h3>
+              <p>Sacs, coussins et trousses marqués avec soin pour offrir un cadeau utile et tendre.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Textile">Personnaliser ce modèle</button>
+            </div>
+          </article>
+
+          <article class="project-card card-tint-pearl reveal-scroll" data-category="decorations" style="--delay:0.36s">
+            <div class="project-visual vis-deco">
+              <div class="vis-badge">Décorations</div>
+              <div class="vis-card">
+                <strong>Médaillon Ovale d'Atelier</strong>
+                <span>Nuances rose poudré, ivoire &amp; or brossé</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Plaque &amp; Médaillon Décoratif</h3>
+              <p>Création murale ou plaque de porte moulurée inspirée de l'emblème S'tee Coeurs.</p>
+              <button type="button" class="btn-personalize" data-theme-value="Décorations">Personnaliser ce modèle</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : QUI SUIS-JE (Texte + Photo dans le style Dark Band Lorano) -->
+    <section class="section dark-band" id="qui-suis-je">
+      <div class="dark-glow glow-pink" aria-hidden="true"></div>
+      <div class="dark-glow glow-gold" aria-hidden="true"></div>
+
+      <div class="container about-grid">
+        <div class="about-photo-box reveal-scroll">
+          <div class="photo-frame">
+            <!-- Remplacez ce bloc par votre vraie photo : <img src="atelier.jpg" alt="Créatrice S'tee Coeurs Création"> -->
+            <div class="photo-empty">
+              <span class="photo-script">S'tee Coeurs</span>
+              <strong>Votre photo dans l'atelier</strong>
+              <small>Placez votre image <code>atelier.jpg</code> ici</small>
+            </div>
+          </div>
+          <div class="photo-pill">Fait main avec passion</div>
+        </div>
+
+        <div class="about-copy reveal-scroll" style="--delay:0.12s">
+          <span class="eyebrow eyebrow-gold-light">L'âme de l'atelier</span>
+          <h2>Qui suis-je ?</h2>
+          <p class="about-lead">
+            Bienvenue chez <strong>S'tee Coeurs Création</strong>. Passionnée par les créations manuelles et l'art d'offrir, je donne vie à des objets personnalisés qui marquent les moments importants de votre vie.
+          </p>
+          <p>
+            Chaque réalisation est imaginée sur mesure selon votre thème (Noël, naissance, mariage, maison, textile ou décoration) et votre budget. Avant toute fabrication, je vous partage un aperçu visuel pour valider ensemble chaque détail.
+          </p>
+
+          <div class="steps-mini-grid">
+            <div class="step-item step-pink">
+              <span class="step-num">01</span>
+              <h3>Échange libre</h3>
+              <p>Vous décrivez votre envie sans aucune obligation d'achat.</p>
+            </div>
+            <div class="step-item step-gold">
+              <span class="step-num">02</span>
+              <h3>Aperçu visuel</h3>
+              <p>Validation du rendu rose, doré ou blanc avant création.</p>
+            </div>
+            <div class="step-item step-rose">
+              <span class="step-num">03</span>
+              <h3>Création à la main</h3>
+              <p>Fabrication soignée et envoi rapide de votre pièce unique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : CONTACT & FORMULAIRE AVEC RÉPONSE AUTOMATIQUE -->
+    <section class="section container" id="contact">
+      <div class="cta-box reveal-scroll">
+        <div class="cta-copy">
+          <span class="eyebrow">Contact &amp; Projet sur mesure</span>
+          <h2>Créons ensemble un objet qui vous ressemble.</h2>
+          <p>Remplissez le formulaire ci-contre pour recevoir une proposition personnalisée. Votre demande est gratuite et <strong>sans obligation d'achat</strong>.</p>
+          <a href="mailto:atelier@steecoeurs-creation.fr" class="cta-mail">atelier@steecoeurs-creation.fr</a>
+        </div>
+
+        <form class="cta-form" id="contactForm" novalidate>
+          <div class="form-two-cols">
+            <div class="field">
+              <label for="themeSelect">Thème *</label>
+              <select id="themeSelect" name="theme" required>
+                <option value="" disabled selected>Choisir un thème...</option>
+                <option value="Noël">Noël</option>
+                <option value="Saint-Valentin">Saint-Valentin</option>
+                <option value="Pâques">Pâques</option>
+                <option value="Enfant / Naissance">Enfant / Naissance</option>
+                <option value="Mariage / PACS">Mariage / PACS</option>
+                <option value="Maison">Maison</option>
+                <option value="Textile">Textile</option>
+                <option value="Décorations">Décorations</option>
+                <option value="Autre">Autre (préciser)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="budgetSelect">Budget indicatif *</label>
+              <select id="budgetSelect" name="budget" required>
+                <option value="" disabled selected>Choisir un budget...</option>
+                <option value="Moins de 15 €">Moins de 15 €</option>
+                <option value="15 € à 30 €">15 € à 30 €</option>
+                <option value="30 € à 50 €">30 € à 50 €</option>
+                <option value="50 € à 100 €">50 € à 100 €</option>
+                <option value="Plus de 100 €">Plus de 100 €</option>
+                <option value="À définir ensemble">À définir ensemble</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-two-cols">
+            <div class="field">
+              <label for="prenom">Prénom *</label>
+              <input id="prenom" name="prenom" type="text" placeholder="Votre prénom" required>
+            </div>
+
+            <div class="field">
+              <label for="nom">Nom *</label>
+              <input id="nom" name="nom" type="text" placeholder="Votre nom" required>
+            </div>
+          </div>
+
+          <div class="form-two-cols">
+            <div class="field">
+              <label for="email">Mail *</label>
+              <input id="email" name="email" type="email" placeholder="exemple@domaine.fr" required>
+            </div>
+
+            <div class="field">
+              <label for="telephone">Téléphone *</label>
+              <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="autre">Autre * <span class="label-hint">(préciser sans obligation d'achat)</span></label>
+            <textarea id="autre" name="autre" rows="3" placeholder="Précisez votre idée, les prénoms à inscrire, les couleurs souhaitées (sans obligation d'achat)..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill btn-full">Envoyer ma demande par mail</button>
+          <p class="form-disclaimer">* Envoi gratuit et sans obligation d'achat.</p>
+        </form>
+
+        <!-- Réponse automatique affichée après envoi -->
+        <div class="auto-reply-box" id="autoReplyBox" hidden>
+          <span class="reply-pill">Mail envoyé avec succès</span>
+          <h3>Nous avons bien reçu votre mail</h3>
+          <p id="replySubtitle"></p>
+          <div class="reply-mail-card" id="replyMailContent"></div>
+          <button type="button" class="btn-ghost" id="newRequestBtn">Envoyer une autre demande</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <span class="logo-text">S'tee Coeurs Création<span class="logo-dot"></span></span>
+      <p>Objets personnalisés &amp; créations artisanales — Rose, Doré &amp; Blanc.</p>
+    </div>
+    <div class="footer-right">
+      <a href="#univers">Catégories</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#qui-suis-je">Qui suis-je</a>
+      <a href="#contact">Contact</a>
+      <span>© 2026 S'tee Coeurs Création</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
