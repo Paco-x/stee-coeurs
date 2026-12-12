@@ -890,34 +890,34 @@ main {
 .tile-enfant {
   background:
     linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
-    url("images/univers-enfant.jpg") center / cover no-repeat;
+    url("images/univers-enfant.png") center / cover no-repeat;
   min-height: 190px;
 }
 
 .tile-mariage {
   background:
     linear-gradient(rgba(42, 27, 32, 0.15), rgba(42, 27, 32, 0.42)),
-    url("images/univers-mariage.jpg") center / cover no-repeat;
+    url("images/univers-mariage.png") center / cover no-repeat;
   min-height: 190px;
 }
 
 .tile-maison {
   background:
     linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
-    url("images/univers-maison.jpg") center / cover no-repeat;
+    url("images/univers-maison.png") center / cover no-repeat;
 }
 
 .tile-textile {
   background:
     linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
-    url("images/univers-textile.jpg") center / cover no-repeat;
+    url("images/univers-textile.png") center / cover no-repeat;
   min-height: 170px;
 }
 
 .tile-deco {
   background:
     linear-gradient(rgba(42, 27, 32, 0.12), rgba(42, 27, 32, 0.35)),
-    url("images/univers-deco.jpg") center / cover no-repeat;
+    url("images/univers-deco.png") center / cover no-repeat;
   min-height: 170px;
 }
 /* ----------------------------------------------- */
