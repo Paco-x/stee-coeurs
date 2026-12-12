@@ -1,4 +1,4 @@
-"""/* ==========================================================================
+/* ==========================================================================
    THÈME SAISONNIER (FAÇON GOOGLE DOODLE)
    Changez simplement THEME_ACTIF selon la période de l'année :
    'noel' | 'valentin' | 'paques' | 'classique'
