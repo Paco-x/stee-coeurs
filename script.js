@@ -174,18 +174,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.reveal-scroll').forEach(el => observer.observe(el));
 });
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-with open("style.css", "w", encoding="utf-8") as f:
-    f.write(css_content)
-
-with open("script.js", "w", encoding="utf-8") as f:
-    f.write(js_content)
-
-with zipfile.ZipFile("stee-coeurs-creation-lorano-style.zip", "w", zipfile.ZIP_DEFLATED) as zf:
-    zf.write("index.html")
-    zf.write("style.css")
-    zf.write("script.js")
