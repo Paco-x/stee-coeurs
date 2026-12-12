@@ -122,7 +122,7 @@
         </div>
       </div>
 
-      <!-- Scène d'objets 3D clay flottants (Palette Rose Framboise, Rose Poudré, Or Brossé & Blanc Nacré) -->
+      <!-- Scène d'objets de Noël 3D clay flottants (Boules, Sapin, Cadeau, Sucre d'orge, Pain d'épices & Étoile) -->
       <div class="shapes-stage" id="shapesStage" aria-hidden="true">
         <svg class="shapes-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
           <defs>
@@ -152,95 +152,127 @@
               <stop offset="60%" stop-color="#E496A8"/>
               <stop offset="100%" stop-color="#AD5B6F"/>
             </radialGradient>
+            <radialGradient id="clayGinger" cx="35%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#F3C69F"/>
+              <stop offset="60%" stop-color="#C98856"/>
+              <stop offset="100%" stop-color="#8A5229"/>
+            </radialGradient>
             <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#3B1E29" flood-opacity="0.16"/>
             </filter>
           </defs>
 
-          <!-- Étoile 3D Dorée (Haut Gauche) -->
-          <g transform="translate(210, 110)" filter="url(#softShadow)">
+          <!-- 1. Étoile de Noël 3D Dorée (Haut Gauche) -->
+          <g transform="translate(215, 115)" filter="url(#softShadow)">
             <g class="anim-float-1">
-              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(15)"/>
-              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(75)"/>
-              <rect x="-16" y="-65" width="32" height="130" rx="16" fill="url(#clayGold)" transform="rotate(135)"/>
-              <circle cx="0" cy="0" r="24" fill="url(#clayGold)"/>
+              <path d="M0 -68 L19 -22 L68 -18 L30 14 L42 62 L0 36 L-42 62 L-30 14 L-68 -18 L-19 -22 Z" fill="url(#clayGold)" stroke="url(#clayGold)" stroke-width="14" stroke-linejoin="round"/>
+              <circle cx="-14" cy="-14" r="9" fill="#FFF8DF" opacity="0.7"/>
             </g>
           </g>
 
-          <!-- Arche Rose Poudré (Bas Gauche) -->
-          <g transform="translate(110, 360)" filter="url(#softShadow)">
-            <g class="anim-float-2">
-              <rect x="-110" y="-130" width="220" height="260" rx="58" fill="none" stroke="url(#clayBlush)" stroke-width="46"/>
-              <rect x="-55" y="-75" width="110" height="150" rx="32" fill="none" stroke="url(#clayBlush)" stroke-width="32"/>
+          <!-- 2. Sucre d'orge Blanc Nacré & Rose Framboise (Milieu Gauche) -->
+          <g transform="translate(125, 315)" filter="url(#softShadow)">
+            <g class="anim-float-2" transform="rotate(-18)">
+              <path d="M-32 -25 A 36 36 0 1 1 40 -25 L 40 95" fill="none" stroke="url(#clayPearl)" stroke-width="34" stroke-linecap="round"/>
+              <path d="M-31 -32 A 36 36 0 0 1 2 -61" fill="none" stroke="url(#clayPink)" stroke-width="34" stroke-linecap="round"/>
+              <path d="M35 -42 A 36 36 0 0 1 40 -22" fill="none" stroke="url(#clayPink)" stroke-width="34" stroke-linecap="round"/>
+              <line x1="40" y1="15" x2="40" y2="35" stroke="url(#clayPink)" stroke-width="34" stroke-linecap="round"/>
+              <line x1="40" y1="68" x2="40" y2="88" stroke="url(#clayPink)" stroke-width="34" stroke-linecap="round"/>
             </g>
           </g>
 
-          <!-- Sphère Rose Framboise (Coin Bas Gauche) -->
-          <g transform="translate(85, 490)" filter="url(#softShadow)">
-            <g class="anim-float-3">
-              <circle cx="0" cy="0" r="95" fill="url(#clayPink)"/>
-              <circle cx="65" cy="-55" r="26" fill="url(#clayGold)"/>
+          <!-- 3. Grande Boule de Noël Rose Framboise & Attache Dorée (Bas Gauche) -->
+          <g transform="translate(245, 440)" filter="url(#softShadow)">
+            <g class="anim-float-3" transform="rotate(8)">
+              <circle cx="0" cy="-118" r="14" fill="none" stroke="url(#clayGold)" stroke-width="7"/>
+              <rect x="-24" y="-106" width="48" height="24" rx="8" fill="url(#clayGold)"/>
+              <circle cx="0" cy="0" r="92" fill="url(#clayPink)"/>
+              <path d="M-86 -18 Q 0 22 86 -18" fill="none" stroke="url(#clayGold)" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="-38" cy="24" r="8" fill="#FFF2C6"/>
+              <circle cx="0" cy="34" r="9" fill="#FFF2C6"/>
+              <circle cx="38" cy="24" r="8" fill="#FFF2C6"/>
+              <ellipse cx="-32" cy="-42" rx="18" ry="10" transform="rotate(-30 -32 -42)" fill="#FFC2D9" opacity="0.65"/>
             </g>
           </g>
 
-          <!-- Croix / Flocon Doré 3D (Centre Gauche) -->
-          <g transform="translate(435, 390)" filter="url(#softShadow)">
+          <!-- 4. Sapin de Noël 3D Clay Rose Poudré & Étoile Dorée (Centre Gauche) -->
+          <g transform="translate(465, 405)" filter="url(#softShadow)">
             <g class="anim-float-4">
-              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(-28)"/>
-              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(32)"/>
-              <rect x="-24" y="-92" width="48" height="184" rx="24" fill="url(#clayGold)" transform="rotate(92)"/>
-              <circle cx="0" cy="0" r="34" fill="url(#clayGold)"/>
+              <rect x="-20" y="75" width="40" height="44" rx="12" fill="url(#clayGold)"/>
+              <path d="M0 -30 L-105 82 Q-112 92 -96 92 L96 92 Q112 92 105 82 Z" fill="url(#clayBlush)"/>
+              <path d="M0 -72 L-82 22 Q-88 32 -74 32 L74 32 Q88 32 82 22 Z" fill="url(#clayRoseGold)"/>
+              <path d="M0 -112 L-56 -32 Q-62 -22 -48 -22 L48 -22 Q62 -22 56 -32 Z" fill="url(#clayBlush)"/>
+              <circle cx="-26" cy="4" r="10" fill="url(#clayPink)"/>
+              <circle cx="28" cy="14" r="10" fill="url(#clayGold)"/>
+              <circle cx="-44" cy="62" r="11" fill="url(#clayGold)"/>
+              <circle cx="8" cy="54" r="11" fill="url(#clayPink)"/>
+              <circle cx="52" cy="68" r="10" fill="url(#clayPearl)"/>
+              <path d="M0 -142 L7 -124 L26 -122 L11 -110 L16 -92 L0 -102 L-16 -92 L-11 -110 L-26 -122 L-7 -124 Z" fill="url(#clayGold)"/>
             </g>
           </g>
 
-          <!-- Dôme Blanc Nacré & Or (Centre) -->
-          <g transform="translate(615, 465)" filter="url(#softShadow)">
-            <g class="anim-float-5">
-              <ellipse cx="0" cy="20" rx="145" ry="95" fill="url(#clayPearl)"/>
-              <ellipse cx="0" cy="-25" rx="85" ry="52" fill="url(#clayPearl)"/>
-              <ellipse cx="0" cy="-32" rx="34" ry="18" fill="url(#clayGold)"/>
+          <!-- 5. Boîte Cadeau de Noël Blanc Nacré & Ruban Rose Framboise (Centre) -->
+          <g transform="translate(715, 445)" filter="url(#softShadow)">
+            <g class="anim-float-5" transform="rotate(-5)">
+              <rect x="-85" y="-45" width="170" height="125" rx="24" fill="url(#clayPearl)"/>
+              <rect x="-95" y="-75" width="190" height="38" rx="14" fill="url(#clayPearl)"/>
+              <rect x="-18" y="-75" width="36" height="155" rx="8" fill="url(#clayPink)"/>
+              <path d="M0 -75 C-45 -125 -75 -85 -12 -75 Z" fill="url(#clayGold)"/>
+              <path d="M0 -75 C45 -125 75 -85 12 -75 Z" fill="url(#clayGold)"/>
+              <circle cx="0" cy="-76" r="14" fill="url(#clayPink)"/>
             </g>
           </g>
 
-          <!-- Sculpture Cœur / Médaillon Rose Framboise (Centre Droit) -->
-          <g transform="translate(865, 435)" filter="url(#softShadow)">
-            <g class="anim-float-2">
-              <circle cx="0" cy="15" r="115" fill="url(#clayPink)"/>
-              <rect x="-140" y="-10" width="280" height="54" rx="27" fill="url(#clayRoseGold)" transform="rotate(-12)"/>
-              <ellipse cx="-14" cy="-95" rx="44" ry="26" fill="url(#clayPink)"/>
-              <ellipse cx="-14" cy="-98" rx="20" ry="10" fill="#FDEBC8"/>
+          <!-- 6. Bonhomme en Pain d'Épices Clay & Glaçage Rose/Blanc (Centre Droit) -->
+          <g transform="translate(955, 425)" filter="url(#softShadow)">
+            <g class="anim-float-2" transform="rotate(10)">
+              <rect x="-88" y="-22" width="176" height="38" rx="19" fill="url(#clayGinger)"/>
+              <rect x="-46" y="15" width="38" height="92" rx="19" transform="rotate(12 -27 60)" fill="url(#clayGinger)"/>
+              <rect x="8" y="15" width="38" height="92" rx="19" transform="rotate(-12 27 60)" fill="url(#clayGinger)"/>
+              <rect x="-42" y="-32" width="84" height="78" rx="34" fill="url(#clayGinger)"/>
+              <circle cx="0" cy="-65" r="46" fill="url(#clayGinger)"/>
+              <circle cx="-15" cy="-72" r="5.5" fill="#FFFDFB"/>
+              <circle cx="15" cy="-72" r="5.5" fill="#FFFDFB"/>
+              <path d="M-16 -52 Q 0 -38 16 -52" fill="none" stroke="#FFFDFB" stroke-width="5" stroke-linecap="round"/>
+              <path d="M0 -24 L-20 -34 L-20 -14 Z M0 -24 L20 -34 L20 -14 Z" fill="url(#clayPink)"/>
+              <circle cx="0" cy="-24" r="6" fill="url(#clayGold)"/>
+              <circle cx="0" cy="-2" r="7" fill="url(#clayPink)"/>
+              <circle cx="0" cy="20" r="7" fill="url(#clayGold)"/>
             </g>
           </g>
 
-          <!-- Anneau Doré + Tore Rose + Perles Nacré (Droite) -->
-          <g transform="translate(1135, 330)" filter="url(#softShadow)">
-            <g class="anim-float-3">
-              <ellipse cx="0" cy="55" rx="125" ry="52" fill="none" stroke="url(#clayGold)" stroke-width="34"/>
-              <g class="anim-float-1" transform="translate(25, -75)">
-                <ellipse cx="0" cy="0" rx="68" ry="34" fill="none" stroke="url(#clayPink)" stroke-width="28"/>
-                <circle cx="-18" cy="-42" r="20" fill="url(#clayPearl)"/>
-                <circle cx="18" cy="-40" r="20" fill="url(#clayPearl)"/>
-                <circle cx="0" cy="-62" r="22" fill="url(#clayPearl)"/>
-                <circle cx="0" cy="-28" r="22" fill="url(#clayPearl)"/>
-              </g>
+          <!-- 7. Boule de Noël Dorée Gravée & Perles Nacré (Droite) -->
+          <g transform="translate(1185, 360)" filter="url(#softShadow)">
+            <g class="anim-float-3" transform="rotate(-9)">
+              <circle cx="0" cy="-112" r="13" fill="none" stroke="url(#clayPink)" stroke-width="7"/>
+              <rect x="-22" y="-100" width="44" height="22" rx="8" fill="url(#clayPink)"/>
+              <circle cx="0" cy="0" r="88" fill="url(#clayGold)"/>
+              <line x1="0" y1="-34" x2="0" y2="34" stroke="#FFFDFB" stroke-width="7" stroke-linecap="round"/>
+              <line x1="-30" y1="-17" x2="30" y2="17" stroke="#FFFDFB" stroke-width="7" stroke-linecap="round"/>
+              <line x1="-30" y1="17" x2="30" y2="-17" stroke="#FFFDFB" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="11" fill="url(#clayPink)"/>
             </g>
           </g>
 
-          <!-- Étoile Rose Poudré (Haut Droite) -->
-          <g transform="translate(1335, 165)" filter="url(#softShadow)">
+          <!-- 8. Flocon de Neige 3D Blanc Nacré & Rose (Haut Droite) -->
+          <g transform="translate(1335, 160)" filter="url(#softShadow)">
             <g class="anim-float-4">
-              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(-12)"/>
-              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(48)"/>
-              <rect x="-20" y="-85" width="40" height="170" rx="20" fill="url(#clayRoseGold)" transform="rotate(108)"/>
-              <circle cx="0" cy="0" r="28" fill="url(#clayRoseGold)"/>
+              <rect x="-12" y="-76" width="24" height="152" rx="12" fill="url(#clayPearl)"/>
+              <rect x="-12" y="-76" width="24" height="152" rx="12" fill="url(#clayPearl)" transform="rotate(60)"/>
+              <rect x="-12" y="-76" width="24" height="152" rx="12" fill="url(#clayPearl)" transform="rotate(120)"/>
+              <circle cx="0" cy="0" r="24" fill="url(#clayBlush)"/>
+              <circle cx="0" cy="0" r="10" fill="url(#clayGold)"/>
             </g>
           </g>
 
-          <!-- Bloc Blanc Nacré & Or (Bas Droite) -->
-          <g transform="translate(1310, 445)" filter="url(#softShadow)">
-            <g class="anim-float-5">
-              <rect x="-110" y="-110" width="220" height="220" rx="44" fill="url(#clayBlush)" transform="rotate(14)"/>
-              <rect x="-75" y="-135" width="150" height="150" rx="34" fill="url(#clayPearl)" transform="rotate(14)"/>
+          <!-- 9. Mini Cadeau Rose Poudré & Ruban Doré (Bas Droite) -->
+          <g transform="translate(1355, 455)" filter="url(#softShadow)">
+            <g class="anim-float-5" transform="rotate(12)">
+              <rect x="-65" y="-45" width="130" height="105" rx="22" fill="url(#clayBlush)"/>
+              <rect x="-74" y="-68" width="148" height="32" rx="12" fill="url(#clayRoseGold)"/>
+              <rect x="-14" y="-68" width="28" height="128" rx="6" fill="url(#clayGold)"/>
+              <circle cx="-18" cy="-82" r="16" fill="url(#clayGold)"/>
+              <circle cx="18" cy="-82" r="16" fill="url(#clayGold)"/>
             </g>
           </g>
         </svg>
