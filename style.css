@@ -1,4 +1,4 @@
-""":root {
+:root {
   color-scheme: light only;
   --bg: #FFFDFB;
   --ink: #24151B;
@@ -1310,4 +1310,3 @@ a {
   .sparkle-left, .sparkle-right { display: none; }
   .shapes-stage { height: 220px; }
 }
-"""
