@@ -108,25 +108,167 @@
   </aside>
 
   <main>
-    <!-- BANNIÈRE HERO NOËL AVEC NEIGE NACRÉE, PAILLETTES DORÉES & GUIRLANDE SCINTILLANTE -->
+    <!-- BANNIÈRE HERO AVEC VRAI DÉCOR ILLUSTRÉ DE NOËL EN ARRIÈRE-PLAN -->
     <section class="hero-christmas">
-      <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+      <div class="christmas-backdrop-scene" aria-hidden="true">
+        <svg viewBox="0 0 1440 580" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="treePinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7C7D8"/>
+              <stop offset="55%" stop-color="#E79AB5"/>
+              <stop offset="100%" stop-color="#CD7293"/>
+            </linearGradient>
+            <linearGradient id="treeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6E5BF"/>
+              <stop offset="100%" stop-color="#D4AC54"/>
+            </linearGradient>
+            <linearGradient id="snowHill1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#F8E8EE" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="snowHill2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9FB" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#F2D7E2" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
 
-      <!-- Guirlande lumineuse dorée & rose en haut -->
-      <div class="garland-top" aria-hidden="true">
-        <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
-          <path d="M0 6 Q 180 42 360 12 T 720 14 T 1080 14 T 1440 8" fill="none" stroke="#C59B42" stroke-width="1.6" opacity="0.65"/>
-          <circle class="bulb-glow-1" cx="120" cy="24" r="4.5" fill="#D82E6B"/>
-          <circle class="bulb-glow-2" cx="240" cy="25" r="5" fill="#C59B42"/>
-          <circle class="bulb-glow-3" cx="360" cy="12" r="4.5" fill="#FFFDFB"/>
-          <circle class="bulb-glow-1" cx="540" cy="26" r="5" fill="#C59B42"/>
-          <circle class="bulb-glow-2" cx="720" cy="14" r="4.5" fill="#D82E6B"/>
-          <circle class="bulb-glow-3" cx="900" cy="26" r="5" fill="#FFFDFB"/>
-          <circle class="bulb-glow-1" cx="1080" cy="14" r="4.5" fill="#C59B42"/>
-          <circle class="bulb-glow-2" cx="1260" cy="25" r="5" fill="#D82E6B"/>
+          <!-- Guirlande lumineuse dorée & rose tout en haut -->
+          <path d="M-20 8 Q 180 56 360 12 T 720 14 T 1080 14 T 1460 10" fill="none" stroke="#C59B42" stroke-width="2" opacity="0.75"/>
+          <path d="M-20 16 Q 220 42 440 16 T 920 18 T 1460 14" fill="none" stroke="#E04868" stroke-width="1.3" opacity="0.45"/>
+          <g>
+            <circle class="bulb-1" cx="95" cy="27" r="5" fill="#D82E6B"/>
+            <circle class="bulb-2" cx="215" cy="31" r="5.5" fill="#C59B42"/>
+            <circle class="bulb-3" cx="360" cy="12" r="5" fill="#FFFFFF"/>
+            <circle class="bulb-1" cx="515" cy="30" r="5.5" fill="#C59B42"/>
+            <circle class="bulb-2" cx="645" cy="24" r="5" fill="#D82E6B"/>
+            <circle class="bulb-3" cx="790" cy="22" r="5.5" fill="#FFFFFF"/>
+            <circle class="bulb-1" cx="945" cy="31" r="5" fill="#C59B42"/>
+            <circle class="bulb-2" cx="1080" cy="14" r="5.5" fill="#D82E6B"/>
+            <circle class="bulb-3" cx="1235" cy="31" r="5" fill="#FFFFFF"/>
+            <circle class="bulb-1" cx="1365" cy="24" r="5.5" fill="#C59B42"/>
+          </g>
+
+          <!-- Grands flocons cristallins décoratifs en arrière-plan -->
+          <g class="flake-spin-slow" transform="translate(135, 115)" opacity="0.45" stroke="#C59B42" stroke-width="2.2" stroke-linecap="round">
+            <line x1="0" y1="-42" x2="0" y2="42"/>
+            <line x1="-36" y1="-21" x2="36" y2="21"/>
+            <line x1="-36" y1="21" x2="36" y2="-21"/>
+            <polyline points="-10,-28 0,-18 10,-28" fill="none"/>
+            <polyline points="-10,28 0,18 10,28" fill="none"/>
+            <polyline points="-28,-8 -16,-9 -20,-20" fill="none"/>
+            <polyline points="28,8 16,9 20,20" fill="none"/>
+          </g>
+
+          <g class="flake-spin-rev" transform="translate(765, 92)" opacity="0.5" stroke="#D82E6B" stroke-width="2" stroke-linecap="round">
+            <line x1="0" y1="-34" x2="0" y2="34"/>
+            <line x1="-29" y1="-17" x2="29" y2="17"/>
+            <line x1="-29" y1="17" x2="29" y2="-17"/>
+            <circle cx="0" cy="0" r="6" fill="#FFFDFB"/>
+          </g>
+
+          <g class="flake-spin-slow" transform="translate(1345, 110)" opacity="0.48" stroke="#C59B42" stroke-width="2.4" stroke-linecap="round">
+            <line x1="0" y1="-46" x2="0" y2="46"/>
+            <line x1="-40" y1="-23" x2="40" y2="23"/>
+            <line x1="-40" y1="23" x2="40" y2="-23"/>
+            <polyline points="-11,-32 0,-21 11,-32" fill="none"/>
+            <polyline points="-11,32 0,21 11,32" fill="none"/>
+          </g>
+
+          <!-- Boules de Noël suspendues à des fils dorés -->
+          <g opacity="0.72">
+            <line x1="685" y1="14" x2="685" y2="95" stroke="#C59B42" stroke-width="1.5"/>
+            <rect x="679" y="92" width="12" height="7" rx="2" fill="#C59B42"/>
+            <circle cx="685" cy="116" r="18" fill="#E04868"/>
+            <path d="M669 112 Q 685 122 701 112" fill="none" stroke="#FFF2C6" stroke-width="2"/>
+
+            <line x1="1395" y1="12" x2="1395" y2="145" stroke="#C59B42" stroke-width="1.5"/>
+            <rect x="1388" y="142" width="14" height="8" rx="2" fill="#C59B42"/>
+            <circle cx="1395" cy="170" r="22" fill="url(#treeGoldGrad)"/>
+            <circle cx="1395" cy="170" r="7" fill="#D82E6B"/>
+          </g>
+
+          <!-- Collines enneigées du fond -->
+          <path d="M0 445 Q 360 390 740 445 T 1440 420 L 1440 580 L 0 580 Z" fill="url(#snowHill2)"/>
+          <path d="M0 485 Q 420 445 860 490 T 1440 465 L 1440 580 L 0 580 Z" fill="url(#snowHill1)"/>
+
+          <!-- Grand Sucre d'orge décoratif à gauche -->
+          <g transform="translate(56, 395) rotate(-14)" opacity="0.82">
+            <path d="M-24 -20 A 28 28 0 1 1 32 -20 L 32 110" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+            <path d="M-23 -25 A 28 28 0 0 1 2 -47" fill="none" stroke="#D82E6B" stroke-width="24" stroke-linecap="round"/>
+            <path d="M27 -34 A 28 28 0 0 1 32 -18" fill="none" stroke="#D82E6B" stroke-width="24" stroke-linecap="round"/>
+            <line x1="32" y1="16" x2="32" y2="34" stroke="#D82E6B" stroke-width="24" stroke-linecap="round"/>
+            <line x1="32" y1="66" x2="32" y2="84" stroke="#D82E6B" stroke-width="24" stroke-linecap="round"/>
+            <path d="M-24 -20 A 28 28 0 1 1 32 -20 L 32 110" fill="none" stroke="#C59B42" stroke-width="1.5" opacity="0.5"/>
+          </g>
+
+          <!-- Grand Sapin de Noël décoré (rose poudré, doré et blanc nacré) -->
+          <g transform="translate(745, 325)" opacity="0.88">
+            <!-- Tronc doré -->
+            <rect x="-18" y="135" width="36" height="45" rx="6" fill="#B88B36"/>
+            <!-- Étages du sapin -->
+            <polygon points="0,-20 -135,142 135,142" fill="url(#treePinkGrad)"/>
+            <polygon points="0,-78 -108,68 108,68" fill="#F4B8CD"/>
+            <polygon points="0,-135 -78,-4 78,-4" fill="url(#treePinkGrad)"/>
+            <!-- Neige douce sur les pointes -->
+            <path d="M-78 -4 Q -40 8 0 -4 Q 40 8 78 -4" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-108 68 Q -54 82 0 68 Q 54 82 108 68" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            <!-- Guirlande dorée sur le sapin -->
+            <path d="M-46 -42 Q 0 -16 46 -42" fill="none" stroke="#C59B42" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-74 28 Q 0 62 74 28" fill="none" stroke="#C59B42" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-104 102 Q 0 142 104 102" fill="none" stroke="#C59B42" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Boules sur le sapin -->
+            <circle cx="-26" cy="-24" r="7" fill="#D82E6B"/>
+            <circle cx="28" cy="-18" r="6.5" fill="#FFFDFB"/>
+            <circle cx="-48" cy="44" r="8" fill="#C59B42"/>
+            <circle cx="12" cy="48" r="8.5" fill="#D82E6B"/>
+            <circle cx="56" cy="40" r="7.5" fill="#FFFDFB"/>
+            <circle cx="-68" cy="116" r="9" fill="#D82E6B"/>
+            <circle cx="-12" cy="122" r="9" fill="#FFFDFB"/>
+            <circle cx="48" cy="118" r="9" fill="#C59B42"/>
+            <!-- Étoile dorée au sommet -->
+            <path class="star-pulse" d="M0 -174 L8 -152 L31 -150 L13 -136 L19 -114 L0 -127 L-19 -114 L-13 -136 L-31 -150 L-8 -152 Z" fill="url(#treeGoldGrad)" stroke="#FFF8DF" stroke-width="1.5"/>
+          </g>
+
+          <!-- Petit sapin secondaire à droite + Sucre d'orge + Cadeaux au pied -->
+          <g transform="translate(1365, 390)" opacity="0.82">
+            <rect x="-12" y="88" width="24" height="32" rx="4" fill="#B88B36"/>
+            <polygon points="0,-10 -85,92 85,92" fill="#F2B3C9"/>
+            <polygon points="0,-58 -64,34 64,34" fill="#FAD2E0"/>
+            <path d="M-48 22 Q 0 42 48 22" fill="none" stroke="#C59B42" stroke-width="3"/>
+            <circle cx="-22" cy="56" r="6.5" fill="#D82E6B"/>
+            <circle cx="24" cy="64" r="6.5" fill="#C59B42"/>
+            <path class="star-pulse" d="M0 -84 L5 -70 L20 -68 L8 -59 L12 -45 L0 -53 L-12 -45 L-8 -59 L-20 -68 L-5 -70 Z" fill="#D4AC54"/>
+          </g>
+
+          <!-- Sucre d'orge à droite -->
+          <g transform="translate(1285, 435) rotate(14)" opacity="0.82">
+            <path d="M-18 -14 A 21 21 0 1 1 24 -14 L 24 84" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+            <path d="M-17 -18 A 21 21 0 0 1 2 -35" fill="none" stroke="#D82E6B" stroke-width="18" stroke-linecap="round"/>
+            <line x1="24" y1="14" x2="24" y2="28" stroke="#D82E6B" stroke-width="18" stroke-linecap="round"/>
+            <line x1="24" y1="52" x2="24" y2="66" stroke="#D82E6B" stroke-width="18" stroke-linecap="round"/>
+          </g>
+
+          <!-- Paquets cadeaux au pied du sapin central -->
+          <g transform="translate(650, 468)" opacity="0.9">
+            <rect x="0" y="14" width="64" height="48" rx="8" fill="#FFFFFF" stroke="#E7C9D4" stroke-width="1.5"/>
+            <rect x="-4" y="6" width="72" height="14" rx="5" fill="#FFF7FA" stroke="#E7C9D4" stroke-width="1.5"/>
+            <rect x="26" y="6" width="12" height="56" fill="#D82E6B"/>
+            <circle cx="26" cy="3" r="6" fill="#C59B42"/>
+            <circle cx="38" cy="3" r="6" fill="#C59B42"/>
+          </g>
+
+          <g transform="translate(805, 476)" opacity="0.9">
+            <rect x="0" y="10" width="54" height="42" rx="7" fill="#F8E2EA"/>
+            <rect x="22" y="10" width="10" height="42" fill="#C59B42"/>
+            <rect x="0" y="26" width="54" height="9" fill="#C59B42"/>
+          </g>
         </svg>
       </div>
 
+      <!-- Chute de flocons de neige et poussière dorée en mouvement -->
+      <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+      <!-- Tes deux cartes conservées telles quelles par-dessus le décor -->
       <div class="container hero-layout">
         <div class="hero-text">
           <div class="season-pill-row">
@@ -149,7 +291,6 @@
           </div>
         </div>
 
-        <!-- Carte vitrine de saison à droite -->
         <aside class="hero-showcase-card">
           <div class="showcase-inner-border">
             <div class="showcase-medallion">
