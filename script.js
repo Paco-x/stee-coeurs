@@ -164,9 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 5. Page Réalisations : filtrage */
+  /* 5. Page Réalisations : filtrage par catégorie + recherche tolérante (Fuse.js) */
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('.product-card');
+  const workCards = Array.from(document.querySelectorAll('.product-card'));
 
   function applyFilter(cat) {
     filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === cat));
@@ -176,10 +176,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function applyFuzzySearch(query) {
+    const term = query.trim();
+    filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === 'all'));
+
+    if (!term) {
+      workCards.forEach(card => card.classList.remove('hidden-card'));
+      return;
+    }
+
+    if (typeof Fuse !== 'undefined') {
+      const items = workCards.map(card => ({
+        element: card,
+        title: card.querySelector('h3')?.textContent || '',
+        description: card.querySelector('p')?.textContent || '',
+        keywords: card.dataset.keywords || ''
+      }));
+
+      const fuse = new Fuse(items, {
+        keys: [
+          { name: 'title', weight: 0.5 },
+          { name: 'keywords', weight: 0.35 },
+          { name: 'description', weight: 0.15 }
+        ],
+        threshold: 0.4,
+        ignoreLocation: true
+      });
+
+      const matched = new Set(fuse.search(term).map(r => r.item.element));
+      workCards.forEach(card => card.classList.toggle('hidden-card', !matched.has(card)));
+    } else {
+      const lower = term.toLowerCase();
+      workCards.forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        card.classList.toggle('hidden-card', !text.includes(lower));
+      });
+    }
+  }
+
   if (workCards.length > 0) {
     filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      btn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        applyFilter(btn.dataset.filter);
+      });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => applyFuzzySearch(searchInput.value));
+    }
 
     const params = new URLSearchParams(window.location.search);
     const catParam = params.get('cat');
@@ -189,12 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
       applyFilter(catParam);
     } else if (qParam) {
       if (searchInput) searchInput.value = qParam;
-      const term = qParam.toLowerCase();
-      filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === 'all'));
-      workCards.forEach(card => {
-        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-        card.classList.toggle('hidden-card', !text.includes(term));
-      });
+      applyFuzzySearch(qParam);
     }
   }
 
@@ -258,55 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cfg.selectValue) themeSelect.value = cfg.selectValue;
       autoReplyBox.hidden = true;
       contactForm.hidden = false;
-    });
-  }
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const searchForm = document.getElementById("searchForm");
-  const searchInput = document.getElementById("searchInput");
-
-  // 1. Quand on valide la recherche depuis n'importe quelle page -> redirection vers realisations.html
-  if (searchForm && searchInput) {
-    searchForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const query = searchInput.value.trim();
-      if (!query) return;
-      window.location.href = `realisations.html?q=${encodeURIComponent(query)}`;
-    });
-  }
-
-  // 2. Sur realisations.html : filtrage intelligent avec Fuse.js
-  const productCards = Array.from(document.querySelectorAll(".product-card"));
-  const params = new URLSearchParams(window.location.search);
-  const queryParam = params.get("q");
-
-  if (productCards.length > 0 && queryParam) {
-    if (searchInput) searchInput.value = queryParam;
-
-    // On prépare les données de chaque carte pour Fuse.js
-    const items = productCards.map((card) => ({
-      element: card,
-      title: card.querySelector("h3")?.textContent || "",
-      description: card.querySelector("p")?.textContent || "",
-      tags: card.dataset.tags || ""
-    }));
-
-    const fuse = new Fuse(items, {
-      keys: [
-        { name: "title", weight: 0.5 },
-        { name: "tags", weight: 0.3 },
-        { name: "description", weight: 0.2 }
-      ],
-      threshold: 0.4, // 0 = exact, 0.4 = tolère les fautes de frappe, 1 = tout
-      ignoreLocation: true
-    });
-
-    const results = fuse.search(queryParam);
-    const matchedElements = new Set(results.map((r) => r.item.element));
-
-    productCards.forEach((card) => {
-      card.classList.toggle("hidden-card", !matchedElements.has(card));
     });
   }
 });
