@@ -13,30 +13,34 @@
 <body>
 
   <div class="top-announcement">
-    <span>Créations artisanales personnalisées à la main · Aperçu visuel avant fabrication · Sans obligation d'achat</span>
+    <span>Atelier artisanal dans les Landes (Mont-de-Marsan &amp; Cazaubon) · Aperçu visuel avant fabrication · Envoi dans toute la France</span>
   </div>
 
   <header class="site-header">
     <div class="header-upper">
       <div class="container upper-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="logo-oval-frame"><img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création"></span>
-          <span class="brand-words">
-            <span class="brand-script">S'tee Coeurs</span>
-            <span class="brand-sub">CRÉATION SUR MESURE</span>
+        <a href="index.html" class="brand-logo" aria-label="S'tee Coeurs Création — Accueil">
+          <span class="logo-oval-frame">
+            <img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création">
           </span>
         </a>
 
         <form class="header-search" id="searchForm" role="search">
-          <input type="search" id="searchInput" placeholder="Rechercher une création...">
+          <input type="search" id="searchInput" placeholder="Rechercher une création (mug, porte-clés, boule de Noël, tote bag...)">
           <button type="submit" aria-label="Rechercher">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
         </form>
 
         <div class="header-shortcuts">
-          <a href="qui-suis-je.html" class="shortcut-link"><span>L'ATELIER</span></a>
-          <a href="realisations.html" class="shortcut-link"><span>CRÉATIONS</span></a>
+          <a href="qui-suis-je.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>L'ATELIER</span>
+          </a>
+          <a href="realisations.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>CRÉATIONS</span>
+          </a>
           <a href="contact.html" class="shortcut-cta">MON PROJET</a>
         </div>
 
@@ -46,16 +50,18 @@
       </div>
     </div>
 
-    <nav class="header-bar">
+    <nav class="header-bar" aria-label="Navigation principale">
       <div class="container bar-inner">
         <div class="bar-links">
           <a href="index.html">ACCUEIL</a>
-          <a href="categories.html">CATÉGORIES</a>
-          <a href="realisations.html">NOS RÉALISATIONS</a>
-          <a href="qui-suis-je.html">QUI SUIS-JE</a>
+          <a href="realisations.html">NOS CRÉATIONS</a>
+          <a href="index.html#marches">MARCHÉS &amp; ÉVÉNEMENTS</a>
+          <a href="qui-suis-je.html">L'ATELIER</a>
           <a href="contact.html" class="active-page">CONTACT &amp; SUR MESURE</a>
         </div>
-        <div class="bar-badge"><span class="pulse-dot"></span> Sans obligation d'achat</div>
+        <div class="bar-badge">
+          <span class="pulse-dot"></span> Sans obligation d'achat
+        </div>
       </div>
     </nav>
   </header>
@@ -70,108 +76,140 @@
         </div>
         <button class="drawer-close" id="closeDrawer" aria-label="Fermer">&times;</button>
       </div>
+
       <nav class="drawer-nav-list">
         <a href="index.html" class="drawer-link"><span>Accueil</span><span class="chevron">›</span></a>
-        <a href="categories.html" class="drawer-link"><span>Catégories</span><span class="chevron">›</span></a>
-        <a href="realisations.html" class="drawer-link"><span>Nos Réalisations</span><span class="chevron">›</span></a>
-        <a href="qui-suis-je.html" class="drawer-link"><span>Qui suis-je</span><span class="chevron">›</span></a>
-        <a href="contact.html" class="drawer-link active-page"><span>Contact &amp; Devis</span><span class="chevron">›</span></a>
+        <a href="realisations.html" class="drawer-link"><span>Nos Créations (10 univers)</span><span class="chevron">›</span></a>
+        <a href="index.html#marches" class="drawer-link"><span>Marchés &amp; Événements</span><span class="chevron">›</span></a>
+        <a href="qui-suis-je.html" class="drawer-link"><span>L'Atelier dans les Landes</span><span class="chevron">›</span></a>
+        <a href="contact.html" class="drawer-link active-page"><span>Contact &amp; Sur mesure</span><span class="chevron">›</span></a>
       </nav>
+
+      <div class="drawer-univers">
+        <span class="drawer-label">Les 10 univers</span>
+        <div class="drawer-pills">
+          <a href="realisations.html?cat=table" class="drawer-cat">Table</a>
+          <a href="realisations.html?cat=vin" class="drawer-cat">Autour du vin</a>
+          <a href="realisations.html?cat=quotidien" class="drawer-cat">Quotidien</a>
+          <a href="realisations.html?cat=papeterie" class="drawer-cat">Papeterie</a>
+          <a href="realisations.html?cat=maison" class="drawer-cat">Maison &amp; Déco</a>
+          <a href="realisations.html?cat=textile" class="drawer-cat">Textiles</a>
+          <a href="realisations.html?cat=enfance" class="drawer-cat">Enfance</a>
+          <a href="realisations.html?cat=foi" class="drawer-cat">Foi</a>
+          <a href="realisations.html?cat=souvenirs" class="drawer-cat">Souvenirs</a>
+          <a href="realisations.html?cat=sur-mesure" class="drawer-cat">Sur mesure</a>
+        </div>
+      </div>
     </div>
+
     <a href="contact.html" class="drawer-cta-btn">DEMANDER UN APERÇU GRATUIT</a>
   </aside>
 
   <main>
     <div class="page-banner">
       <div class="container">
-        <span class="page-kicker">PROJET SUR MESURE</span>
-        <h1>Demandez votre création personnalisée</h1>
-        <p>Réponse rapide avec aperçu visuel · Demande 100 % gratuite et sans obligation d'achat.</p>
+        <span class="page-kicker">DEMANDE DE PERSONNALISATION · SANS OBLIGATION D'ACHAT</span>
+        <h1>Contact et demande de personnalisation</h1>
+        <p>Une idée de cadeau, un événement familial ou un projet avec logo ? Décrivez votre envie pour recevoir un aperçu visuel gratuit.</p>
       </div>
     </div>
 
     <section class="section-contact">
       <div class="container">
         <div class="contact-panel">
-          <div class="contact-aside">
-            <h2>Parlons de votre idée</h2>
-            <p>Indiquez le thème souhaité, votre budget indicatif et les prénoms ou détails à personnaliser. Vous recevrez une confirmation immédiate par mail.</p>
+          <aside class="contact-aside">
+            <span class="page-kicker">COMMENT ÇA MARCHE ?</span>
+            <h2>Imaginons ensemble votre prochaine création</h2>
+            <p>
+              Indiquez l'objet souhaité, le prénom ou message à graver, vos couleurs préférées, la quantité et votre délai. Je vous prépare une proposition visuelle avant toute fabrication.
+            </p>
+
+            <div class="contact-direct" style="margin-bottom:16px;">
+              <p style="margin-bottom:6px;font-size:0.86rem;"><strong>Remise &amp; Livraison :</strong></p>
+              <p style="margin-bottom:0;font-size:0.84rem;">
+                • Remise en main propre possible dans les <strong>Landes</strong> (secteur Mont-de-Marsan, Cazaubon et sur nos marchés).<br>
+                • Expédition soignée dans <strong>toute la France</strong>.
+              </p>
+            </div>
+
             <div class="contact-direct">
-              <span>Mail direct de l'atelier :</span><br>
-              <a href="mailto:atelier@steecoeurs-creation.fr">atelier@steecoeurs-creation.fr</a>
+              <p style="margin-bottom:4px;font-size:0.84rem;">Une question rapide ?</p>
+              <a href="mailto:contact@steecoeurscreation.fr">contact@steecoeurscreation.fr</a>
             </div>
-          </div>
+          </aside>
 
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="themeSelect">Univers ou type de création</label>
-                <select id="themeSelect" name="theme" required>
-                  <option value="">-- Choisissez un univers --</option>
-                  <option value="Autour de la table">Autour de la table (mug, gourde, dessous de verre...)</option>
-                  <option value="Autour du vin">Autour du vin (sac à bouteille, accessoires...)</option>
-                  <option value="Accessoires du quotidien">Accessoires du quotidien (porte-clés, miroir, jeton...)</option>
-                  <option value="Papeterie et lecture">Papeterie et lecture (marque-page, stylo...)</option>
-                  <option value="Maison et décoration">Maison et décoration (plaque, bois, Noël...)</option>
-                  <option value="Textiles et accessoires">Textiles et accessoires (t-shirt, tote bag, coussin...)</option>
-                  <option value="Enfance et famille">Enfance et famille (naissance, cadeau enfant...)</option>
-                  <option value="Foi et spiritualité">Foi et spiritualité (croix, baptême, communion...)</option>
-                  <option value="Souvenirs et hommages">Souvenirs et hommages (plaque souvenir...)</option>
-                  <option value="Création sur mesure">Création sur mesure (occasion, entreprise, association...)</option>
-                </select>
+          <div>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="themeSelect">Univers ou type de création *</label>
+                  <select id="themeSelect" name="theme" required>
+                    <option value="">-- Choisissez un univers --</option>
+                    <option value="Autour de la table">Autour de la table (mug, gourde, dessous de verre...)</option>
+                    <option value="Autour du vin">Autour du vin (sac à bouteille, accessoires...)</option>
+                    <option value="Accessoires du quotidien">Accessoires du quotidien (porte-clés, miroir, jeton...)</option>
+                    <option value="Papeterie et lecture">Papeterie et lecture (marque-page, stylo...)</option>
+                    <option value="Maison et décoration">Maison et décoration (plaque, bois, Noël...)</option>
+                    <option value="Textiles et accessoires">Textiles et accessoires (t-shirt, tote bag, coussin...)</option>
+                    <option value="Enfance et famille">Enfance et famille (naissance, cadeau enfant...)</option>
+                    <option value="Foi et spiritualité">Foi et spiritualité (croix, baptême, communion...)</option>
+                    <option value="Souvenirs et hommages">Souvenirs et hommages (plaque souvenir...)</option>
+                    <option value="Création sur mesure">Création sur mesure (occasion, entreprise, association...)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="budgetSelect">Budget indicatif *</label>
+                  <select id="budgetSelect" name="budget" required>
+                    <option value="Moins de 15 €">Moins de 15 €</option>
+                    <option value="15 € – 30 €" selected>15 € – 30 €</option>
+                    <option value="30 € – 60 €">30 € – 60 €</option>
+                    <option value="Plus de 60 € / Série pros">Plus de 60 € / Commande en série</option>
+                    <option value="À définir ensemble">À définir ensemble</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="prenom">Prénom *</label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                </div>
+
+                <div class="field">
+                  <label for="nom">Nom *</label>
+                  <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="email">Adresse e-mail *</label>
+                  <input type="email" id="email" name="email" placeholder="exemple@mail.fr" required>
+                </div>
+
+                <div class="field">
+                  <label for="telephone">Téléphone *</label>
+                  <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" required>
+                </div>
               </div>
 
               <div class="field">
-                <label for="budgetSelect">Budget *</label>
-                <select id="budgetSelect" name="budget" required>
-                  <option value="" disabled selected>Choisir un budget...</option>
-                  <option value="Moins de 15 €">Moins de 15 €</option>
-                  <option value="15 € à 30 €">15 € à 30 €</option>
-                  <option value="30 € à 50 €">30 € à 50 €</option>
-                  <option value="50 € à 100 €">50 € à 100 €</option>
-                  <option value="Plus de 100 €">Plus de 100 €</option>
-                  <option value="À définir ensemble">À définir ensemble</option>
-                </select>
+                <label for="autre">Détails de votre personnalisation (texte/prénom, couleurs, quantité, délai, remise Landes ou envoi) *</label>
+                <textarea id="autre" name="autre" rows="5" placeholder="Ex : Je souhaite 2 mugs personnalisés avec les prénoms Léa et Thomas en rose et doré pour le 24 décembre (remise secteur Mont-de-Marsan)..." required></textarea>
               </div>
+
+              <button type="submit" class="btn-submit">ENVOYER MA DEMANDE D'APERÇU GRATUIT</button>
+              <p class="form-note">Aperçu visuel envoyé avant toute fabrication · Gratuit et sans obligation d'achat.</p>
+            </form>
+
+            <div id="autoReplyBox" class="auto-reply-box" hidden>
+              <span class="reply-badge">DEMANDE ENVOYÉE</span>
+              <h3>Merci pour votre message !</h3>
+              <p id="replySubtitle"></p>
+              <div id="replyMailContent" class="reply-preview"></div>
+              <button type="button" id="newRequestBtn" class="btn-reset">Faire une autre demande</button>
             </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="prenom">Prénom *</label>
-                <input id="prenom" name="prenom" type="text" placeholder="Votre prénom" required>
-              </div>
-              <div class="field">
-                <label for="nom">Nom *</label>
-                <input id="nom" name="nom" type="text" placeholder="Votre nom" required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="email">Mail *</label>
-                <input id="email" name="email" type="email" placeholder="exemple@domaine.fr" required>
-              </div>
-              <div class="field">
-                <label for="telephone">Téléphone *</label>
-                <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78" required>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="autre">Autre * (préciser sans obligation d'achat)</label>
-              <textarea id="autre" name="autre" rows="4" placeholder="Décrivez votre idée, les prénoms à graver, les couleurs souhaitées (sans obligation d'achat)..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn-submit">ENVOYER MA DEMANDE PAR MAIL</button>
-            <p class="form-note">* Demande gratuite et sans obligation d'achat.</p>
-          </form>
-
-          <div class="auto-reply-box" id="autoReplyBox" hidden>
-            <span class="reply-badge">Confirmation automatique</span>
-            <h3>Nous avons bien reçu votre mail</h3>
-            <p id="replySubtitle"></p>
-            <div class="reply-preview" id="replyMailContent"></div>
-            <button type="button" class="btn-reset" id="newRequestBtn">Faire une nouvelle demande</button>
           </div>
         </div>
       </div>
@@ -182,17 +220,18 @@
     <div class="container footer-inner">
       <div>
         <span class="footer-brand">S'tee Coeurs Création</span>
-        <p>Créations artisanales personnalisées — Rose, Doré &amp; Blanc Nacré.</p>
+        <p>Atelier artisanal dans les Landes (secteur Mont-de-Marsan &amp; Cazaubon) — Expédition dans toute la France.</p>
       </div>
       <div class="footer-nav">
-        <a href="categories.html">Catégories</a>
-        <a href="realisations.html">Réalisations</a>
-        <a href="qui-suis-je.html">Qui suis-je</a>
+        <a href="realisations.html">Nos Créations</a>
+        <a href="index.html#marches">Marchés</a>
+        <a href="qui-suis-je.html">L'Atelier</a>
         <a href="contact.html">Contact</a>
         <span>© 2026 S'tee Coeurs Création</span>
       </div>
     </div>
   </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="script.js"></script>
 </body>
