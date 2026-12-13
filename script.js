@@ -1,4 +1,18 @@
 /* ==========================================================================
+   MARCHÉS & ÉVÉNEMENTS DE L'ATELIER (MASQUAGE AUTOMATIQUE APRÈS LA DATE)
+   ========================================================================== */
+const MARCHES_ATELIER = [
+  {
+    dateISO: '2026-12-15',
+    dateTexte: 'Mardi 15 décembre 2026',
+    titre: 'Marché de créateurs — Noël dans les Landes',
+    lieu: 'Secteur Mont-de-Marsan & Cazaubon (Landes)',
+    infos: 'Retrouvez nos créations personnalisées sur place et récupérez vos commandes.'
+  }
+  // Pour ajouter une prochaine date, copie simplement un bloc { dateISO: 'YYYY-MM-DD', ... }
+];
+
+/* ==========================================================================
    THÈME SAISONNIER — FOCUS DE SAISON + TOUTE PERSONNALISATION
    'noel' | 'valentin' | 'paques' | 'classique'
    ========================================================================== */
@@ -7,45 +21,45 @@ const THEME_ACTIF = 'noel';
 const DOODLE_THEMES = {
   noel: {
     badge: 'FOCUS NOËL & FÊTES',
-    allLabel: '· Mais aussi Naissance, Mariage, Maison & Textile',
-    prefix: 'VOS OBJETS PERSONNALISÉS,',
-    accent: 'DU QUOTIDIEN AUX FÊTES.',
-    subtitle: "En ce moment, focus sur vos cadeaux et boules de Noël gravées — et toute l'année, S'tee Coeurs Création façonne sur mesure vos créations pour naissance, mariage, maison et textile.",
+    allLabel: '· Atelier dans les Landes (Mont-de-Marsan & Cazaubon)',
+    prefix: 'Des créations personnalisées',
+    accent: 'qui vous ressemblent.',
+    subtitle: "Cadeaux uniques, objets du quotidien, décoration et événements familiaux ou professionnels : chaque pièce est personnalisée à la main dans les Landes, avec aperçu visuel avant fabrication et envoi dans toute la France.",
     cardTag: 'COLLECTION DU MOMENT',
     cardTitle: 'Magie de Noël sur mesure',
     cardDesc: 'Boules gravées au prénom, chaussettes de Noël et coffrets festifs en rose, doré et blanc nacré.',
-    selectValue: 'Noël',
+    selectValue: 'Maison et décoration',
     snow: true
   },
   valentin: {
     badge: 'FOCUS SAINT-VALENTIN',
-    allLabel: '· Et toutes vos créations sur mesure',
-    prefix: 'VOS OBJETS PERSONNALISÉS,',
-    accent: 'AVEC AMOUR.',
-    subtitle: "En ce moment, focus sur la Saint-Valentin — tout en réalisant vos cadeaux de naissance, mariage, maison, textile et décoration.",
+    allLabel: '· Atelier dans les Landes (Mont-de-Marsan & Cazaubon)',
+    prefix: 'Des créations personnalisées',
+    accent: 'qui vous ressemblent.',
+    subtitle: "En ce moment, focus sur la Saint-Valentin — tout en réalisant vos cadeaux personnalisés dans les Landes et partout en France.",
     cardTag: 'ÉDITION ROMANTIQUE',
     cardTitle: 'Cadeaux Saint-Valentin',
     cardDesc: 'Cadres souvenirs, duos de mugs et attentions personnalisées aux prénoms de votre moitié.',
-    selectValue: 'Saint-Valentin',
+    selectValue: 'Création sur mesure',
     snow: false
   },
   paques: {
     badge: 'FOCUS PRINTEMPS & PÂQUES',
-    allLabel: '· Et toutes vos créations sur mesure',
-    prefix: 'VOS OBJETS PERSONNALISÉS,',
-    accent: 'FAITS À LA MAIN.',
+    allLabel: '· Atelier dans les Landes (Mont-de-Marsan & Cazaubon)',
+    prefix: 'Des créations personnalisées',
+    accent: 'qui vous ressemblent.',
     subtitle: "Focus du moment sur les créations de Pâques, tout en personnalisant vos objets pour chaque événement de l'année.",
     cardTag: 'ÉDITION PRINTANIÈRE',
     cardTitle: 'Trésors de Pâques',
     cardDesc: 'Paniers personnalisés au prénom des enfants et décorations printanières gravées.',
-    selectValue: 'Pâques',
+    selectValue: 'Enfance et famille',
     snow: false
   },
   classique: {
-    badge: "L'ATELIER SUR MESURE",
-    allLabel: '· Noël, Naissance, Mariage, Maison & Textile',
-    prefix: 'VOS OBJETS PERSONNALISÉS,',
-    accent: 'FAÇONNÉS AVEC PASSION.',
+    badge: "L'ATELIER SUR MESURE · LANDES",
+    allLabel: '· Secteur Mont-de-Marsan, Cazaubon & toute la France',
+    prefix: 'Des créations personnalisées',
+    accent: 'qui vous ressemblent.',
     subtitle: "Chaque pièce est imaginée et personnalisée à la main selon votre thème et votre budget, avec aperçu visuel avant création.",
     cardTag: 'CRÉATION ARTISANALE',
     cardTitle: 'Un cadeau unique',
@@ -57,6 +71,46 @@ const DOODLE_THEMES = {
 
 document.addEventListener('DOMContentLoaded', () => {
   const cfg = DOODLE_THEMES[THEME_ACTIF] || DOODLE_THEMES.noel;
+
+  /* 0. Gestion automatique de l'encart « À la une » et de la liste des marchés */
+  const todayISO = new Date().toISOString().slice(0, 10);
+  const prochainsMarches = MARCHES_ATELIER
+    .filter(m => m.dateISO >= todayISO)
+    .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+
+  const alauneBanner = document.getElementById('alauneBanner');
+  const alauneText = document.getElementById('alauneText');
+  if (alauneBanner && alauneText) {
+    if (prochainsMarches.length > 0) {
+      const prochain = prochainsMarches[0];
+      alauneText.innerHTML = `Prochain rendez-vous : <strong>${prochain.dateTexte}</strong> — ${prochain.titre} (${prochain.lieu})`;
+    } else {
+      alauneBanner.style.display = 'none';
+    }
+  }
+
+  const marchesList = document.getElementById('marchesList');
+  if (marchesList) {
+    if (prochainsMarches.length > 0) {
+      marchesList.innerHTML = prochainsMarches.map(m => `
+        <article class="marche-card">
+          <span class="marche-date-pill">${m.dateTexte}</span>
+          <h3>${m.titre}</h3>
+          <span class="marche-lieu">${m.lieu}</span>
+          <p class="marche-infos">${m.infos}</p>
+        </article>
+      `).join('');
+    } else {
+      marchesList.innerHTML = `
+        <article class="marche-card">
+          <span class="marche-date-pill">PROCHAINEMENT</span>
+          <h3>Nouvelles dates en préparation</h3>
+          <span class="marche-lieu">Secteur Mont-de-Marsan, Cazaubon &amp; Landes</span>
+          <p class="marche-infos">Les prochaines participations aux marchés de créateurs seront annoncées ici très bientôt.</p>
+        </article>
+      `;
+    }
+  }
 
   /* 1. Application du thème saisonnier sur l'accueil */
   const badgeEl = document.getElementById('doodleEventBadge');
@@ -76,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cardDesc) cardDesc.textContent = cfg.cardDesc;
   }
 
-  /* 2. Animation Canvas : Flocons nacrés & paillettes dorées de Noël */
+  /* 2. Animation Canvas : Flocons nacrés & paillettes dorées */
   const canvas = document.getElementById('snowCanvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
@@ -136,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('drawerBackdrop');
   const closeDrawerBtn = document.getElementById('closeDrawer');
+  const drawerMarchesLink = document.getElementById('drawerMarchesLink');
 
   function toggleDrawer(open) {
     if (!drawer) return;
@@ -149,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (burger) burger.addEventListener('click', () => toggleDrawer(true));
   if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
   if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+  if (drawerMarchesLink) drawerMarchesLink.addEventListener('click', () => toggleDrawer(false));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') toggleDrawer(false);
   });
