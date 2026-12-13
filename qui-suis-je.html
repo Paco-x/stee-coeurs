@@ -13,30 +13,34 @@
 <body>
 
   <div class="top-announcement">
-    <span>Créations artisanales personnalisées à la main · Aperçu visuel avant fabrication · Sans obligation d'achat</span>
+    <span>Atelier artisanal dans les Landes (Mont-de-Marsan &amp; Cazaubon) · Aperçu visuel avant fabrication · Envoi dans toute la France</span>
   </div>
 
   <header class="site-header">
     <div class="header-upper">
       <div class="container upper-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="logo-oval-frame"><img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création"></span>
-          <span class="brand-words">
-            <span class="brand-script">S'tee Coeurs</span>
-            <span class="brand-sub">CRÉATION SUR MESURE</span>
+        <a href="index.html" class="brand-logo" aria-label="S'tee Coeurs Création — Accueil">
+          <span class="logo-oval-frame">
+            <img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création">
           </span>
         </a>
 
         <form class="header-search" id="searchForm" role="search">
-          <input type="search" id="searchInput" placeholder="Rechercher une création...">
+          <input type="search" id="searchInput" placeholder="Rechercher une création (mug, porte-clés, boule de Noël, tote bag...)">
           <button type="submit" aria-label="Rechercher">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
         </form>
 
         <div class="header-shortcuts">
-          <a href="qui-suis-je.html" class="shortcut-link"><span>L'ATELIER</span></a>
-          <a href="realisations.html" class="shortcut-link"><span>CRÉATIONS</span></a>
+          <a href="qui-suis-je.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>L'ATELIER</span>
+          </a>
+          <a href="realisations.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>CRÉATIONS</span>
+          </a>
           <a href="contact.html" class="shortcut-cta">MON PROJET</a>
         </div>
 
@@ -46,16 +50,18 @@
       </div>
     </div>
 
-    <nav class="header-bar">
+    <nav class="header-bar" aria-label="Navigation principale">
       <div class="container bar-inner">
         <div class="bar-links">
           <a href="index.html">ACCUEIL</a>
-          <a href="categories.html">CATÉGORIES</a>
-          <a href="realisations.html">NOS RÉALISATIONS</a>
-          <a href="qui-suis-je.html" class="active-page">QUI SUIS-JE</a>
+          <a href="realisations.html">NOS CRÉATIONS</a>
+          <a href="index.html#marches">MARCHÉS &amp; ÉVÉNEMENTS</a>
+          <a href="qui-suis-je.html" class="active-page">L'ATELIER</a>
           <a href="contact.html">CONTACT &amp; SUR MESURE</a>
         </div>
-        <div class="bar-badge"><span class="pulse-dot"></span> Sans obligation d'achat</div>
+        <div class="bar-badge">
+          <span class="pulse-dot"></span> Sans obligation d'achat
+        </div>
       </div>
     </nav>
   </header>
@@ -70,59 +76,91 @@
         </div>
         <button class="drawer-close" id="closeDrawer" aria-label="Fermer">&times;</button>
       </div>
+
       <nav class="drawer-nav-list">
         <a href="index.html" class="drawer-link"><span>Accueil</span><span class="chevron">›</span></a>
-        <a href="categories.html" class="drawer-link"><span>Catégories</span><span class="chevron">›</span></a>
-        <a href="realisations.html" class="drawer-link"><span>Nos Réalisations</span><span class="chevron">›</span></a>
-        <a href="qui-suis-je.html" class="drawer-link active-page"><span>Qui suis-je</span><span class="chevron">›</span></a>
-        <a href="contact.html" class="drawer-link"><span>Contact &amp; Devis</span><span class="chevron">›</span></a>
+        <a href="realisations.html" class="drawer-link"><span>Nos Créations (10 univers)</span><span class="chevron">›</span></a>
+        <a href="index.html#marches" class="drawer-link"><span>Marchés &amp; Événements</span><span class="chevron">›</span></a>
+        <a href="qui-suis-je.html" class="drawer-link active-page"><span>L'Atelier dans les Landes</span><span class="chevron">›</span></a>
+        <a href="contact.html" class="drawer-link"><span>Contact &amp; Sur mesure</span><span class="chevron">›</span></a>
       </nav>
+
+      <div class="drawer-univers">
+        <span class="drawer-label">Les 10 univers</span>
+        <div class="drawer-pills">
+          <a href="realisations.html?cat=table" class="drawer-cat">Table</a>
+          <a href="realisations.html?cat=vin" class="drawer-cat">Autour du vin</a>
+          <a href="realisations.html?cat=quotidien" class="drawer-cat">Quotidien</a>
+          <a href="realisations.html?cat=papeterie" class="drawer-cat">Papeterie</a>
+          <a href="realisations.html?cat=maison" class="drawer-cat">Maison &amp; Déco</a>
+          <a href="realisations.html?cat=textile" class="drawer-cat">Textiles</a>
+          <a href="realisations.html?cat=enfance" class="drawer-cat">Enfance</a>
+          <a href="realisations.html?cat=foi" class="drawer-cat">Foi</a>
+          <a href="realisations.html?cat=souvenirs" class="drawer-cat">Souvenirs</a>
+          <a href="realisations.html?cat=sur-mesure" class="drawer-cat">Sur mesure</a>
+        </div>
+      </div>
     </div>
+
     <a href="contact.html" class="drawer-cta-btn">DEMANDER UN APERÇU GRATUIT</a>
   </aside>
 
   <main>
     <div class="page-banner">
       <div class="container">
-        <span class="page-kicker">L'HISTOIRE DE L'ATELIER</span>
-        <h1>Qui suis-je ?</h1>
-        <p>Un savoir-faire artisanal dédié aux créations personnalisées, avec une attention particulière portée à chaque détail.</p>
+        <span class="page-kicker">L'ATELIER ARTISANAL · SECTEUR MONT-DE-MARSAN &amp; CAZAUBON</span>
+        <h1>Votre créatrice artisanale dans les Landes</h1>
+        <p>Des cadeaux uniques et objets personnalisés imaginés et façonnés avec passion, pour les particuliers, associations et entreprises.</p>
       </div>
     </div>
 
     <section class="section-about">
       <div class="container about-wrapper">
-        <div class="about-photo-col">
-          <div class="atelier-card">
-            <div class="atelier-placeholder">
-              <span class="atelier-script">S'tee Coeurs</span>
-              <strong>Photo de la créatrice &amp; de l'atelier</strong>
-              <small>Remplacez ce bloc par <code>&lt;img src="atelier.jpg"&gt;</code></small>
-            </div>
+        <div class="atelier-card">
+          <div class="atelier-placeholder">
+            <img src="logo-stee-coeurs.png" alt="Médaillon S'tee Coeurs Création — Atelier dans les Landes" style="width:150px;height:110px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:14px;">
+            <span class="atelier-script">S'tee Coeurs</span>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:6px;">
+              Personnalisation artisanale sur tout support<br>
+              <strong>Landes · Mont-de-Marsan · Cazaubon</strong>
+            </p>
           </div>
         </div>
 
         <div class="about-text-col">
-          <h2>Bienvenue chez S'tee Coeurs Création</h2>
+          <span class="page-kicker">SAVOIR-FAIRE &amp; SUR MESURE</span>
+          <h2>Des créations personnalisées qui racontent votre histoire</h2>
           <p>
-            Passionnée par le fait-main et les attentions personnalisées, j'imagine et réalise des objets uniques pour accompagner chaque moment fort de votre vie : fêtes de fin d'année, naissance, mariage, décoration intérieure ou cadeaux du quotidien.
+            Bienvenue dans l’univers de <strong>S’tee Cœurs Création</strong>, votre atelier de personnalisation et de customisation artisanale situé dans les <strong>Landes</strong>, entre le secteur de <strong>Mont-de-Marsan</strong> et <strong>Cazaubon</strong>.
           </p>
           <p>
-            Chaque création est pensée selon votre thème et votre budget. Avant toute fabrication, vous recevez un <strong>aperçu visuel</strong> pour valider ensemble les couleurs et la typographie, toujours <strong>sans obligation d'achat</strong>.
+            Que vous cherchiez un cadeau de naissance plein de tendresse, un souvenir de baptême ou de communion, une attention autour de la table et du vin, ou encore des objets personnalisés avec votre logo pour une entreprise ou une association, chaque pièce est réalisée à la main avec le plus grand soin.
           </p>
+          <p>
+            Parce qu’un cadeau personnalisé doit correspondre exactement à vos attentes, vous recevez un <strong>aperçu visuel gratuit avant toute fabrication</strong>, sans obligation d’achat. Vous pouvez récupérer vos créations sur place dans les Landes (ou lors de nos marchés de créateurs) ou les recevoir directement chez vous partout en France.
+          </p>
+
           <div class="about-pillars">
             <div class="pillar">
-              <strong>01. Échange libre</strong>
-              <span>Demande gratuite et sans engagement</span>
+              <strong>Aperçu avant création</strong>
+              <span>Validation du visuel ensemble avant lancement, sans obligation d'achat.</span>
             </div>
             <div class="pillar">
-              <strong>02. Aperçu visuel</strong>
-              <span>Validation du rendu avant création</span>
+              <strong>Ancrage dans les Landes</strong>
+              <span>Remise possible secteur Mont-de-Marsan, Cazaubon et sur les marchés.</span>
             </div>
             <div class="pillar">
-              <strong>03. Fait main</strong>
-              <span>Finitions soignées rose, doré &amp; blanc</span>
+              <strong>Envoi toute la France</strong>
+              <span>Emballage soigné et expédition rapide pour tous vos événements.</span>
             </div>
+          </div>
+
+          <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="contact.html" class="btn-hero-primary">
+              <span>IMAGINER MA CRÉATION</span>
+              <span class="btn-arrow">›</span>
+            </a>
+            <a href="realisations.html" class="btn-hero-secondary">Voir les 10 univers</a>
           </div>
         </div>
       </div>
@@ -133,17 +171,18 @@
     <div class="container footer-inner">
       <div>
         <span class="footer-brand">S'tee Coeurs Création</span>
-        <p>Créations artisanales personnalisées — Rose, Doré &amp; Blanc Nacré.</p>
+        <p>Atelier artisanal dans les Landes (secteur Mont-de-Marsan &amp; Cazaubon) — Expédition dans toute la France.</p>
       </div>
       <div class="footer-nav">
-        <a href="categories.html">Catégories</a>
-        <a href="realisations.html">Réalisations</a>
-        <a href="qui-suis-je.html">Qui suis-je</a>
+        <a href="realisations.html">Nos Créations</a>
+        <a href="index.html#marches">Marchés</a>
+        <a href="qui-suis-je.html">L'Atelier</a>
         <a href="contact.html">Contact</a>
         <span>© 2026 S'tee Coeurs Création</span>
       </div>
     </div>
   </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="script.js"></script>
 </body>
