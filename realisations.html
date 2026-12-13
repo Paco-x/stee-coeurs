@@ -19,11 +19,9 @@
   <header class="site-header">
     <div class="header-upper">
       <div class="container upper-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="logo-oval-frame"><img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création"></span>
-          <span class="brand-words">
-            <span class="brand-script">S'tee Coeurs</span>
-            <span class="brand-sub">CRÉATION SUR MESURE</span>
+        <a href="index.html" class="brand-logo" aria-label="S'tee Coeurs Création — Accueil">
+          <span class="logo-oval-frame">
+            <img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création">
           </span>
         </a>
 
@@ -35,8 +33,14 @@
         </form>
 
         <div class="header-shortcuts">
-          <a href="qui-suis-je.html" class="shortcut-link"><span>L'ATELIER</span></a>
-          <a href="realisations.html" class="shortcut-link"><span>CRÉATIONS</span></a>
+          <a href="qui-suis-je.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>L'ATELIER</span>
+          </a>
+          <a href="realisations.html" class="shortcut-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>CRÉATIONS</span>
+          </a>
           <a href="contact.html" class="shortcut-cta">MON PROJET</a>
         </div>
 
@@ -46,7 +50,7 @@
       </div>
     </div>
 
-    <nav class="header-bar">
+    <nav class="header-bar" aria-label="Navigation principale">
       <div class="container bar-inner">
         <div class="bar-links">
           <a href="index.html">ACCUEIL</a>
@@ -55,7 +59,9 @@
           <a href="qui-suis-je.html">L'ATELIER</a>
           <a href="contact.html">CONTACT &amp; SUR MESURE</a>
         </div>
-        <div class="bar-badge"><span class="pulse-dot"></span> Sans obligation d'achat</div>
+        <div class="bar-badge">
+          <span class="pulse-dot"></span> Sans obligation d'achat
+        </div>
       </div>
     </nav>
   </header>
@@ -70,14 +76,32 @@
         </div>
         <button class="drawer-close" id="closeDrawer" aria-label="Fermer">&times;</button>
       </div>
+
       <nav class="drawer-nav-list">
         <a href="index.html" class="drawer-link"><span>Accueil</span><span class="chevron">›</span></a>
-        <a href="realisations.html" class="drawer-link active-page"><span>Nos Créations</span><span class="chevron">›</span></a>
+        <a href="realisations.html" class="drawer-link active-page"><span>Nos Créations (10 univers)</span><span class="chevron">›</span></a>
         <a href="index.html#marches" class="drawer-link"><span>Marchés &amp; Événements</span><span class="chevron">›</span></a>
         <a href="qui-suis-je.html" class="drawer-link"><span>L'Atelier dans les Landes</span><span class="chevron">›</span></a>
-        <a href="contact.html" class="drawer-link"><span>Contact &amp; Devis</span><span class="chevron">›</span></a>
+        <a href="contact.html" class="drawer-link"><span>Contact &amp; Sur mesure</span><span class="chevron">›</span></a>
       </nav>
+
+      <div class="drawer-univers">
+        <span class="drawer-label">Les 10 univers</span>
+        <div class="drawer-pills">
+          <a href="realisations.html?cat=table" class="drawer-cat">Table</a>
+          <a href="realisations.html?cat=vin" class="drawer-cat">Autour du vin</a>
+          <a href="realisations.html?cat=quotidien" class="drawer-cat">Quotidien</a>
+          <a href="realisations.html?cat=papeterie" class="drawer-cat">Papeterie</a>
+          <a href="realisations.html?cat=maison" class="drawer-cat">Maison &amp; Déco</a>
+          <a href="realisations.html?cat=textile" class="drawer-cat">Textiles</a>
+          <a href="realisations.html?cat=enfance" class="drawer-cat">Enfance</a>
+          <a href="realisations.html?cat=foi" class="drawer-cat">Foi</a>
+          <a href="realisations.html?cat=souvenirs" class="drawer-cat">Souvenirs</a>
+          <a href="realisations.html?cat=sur-mesure" class="drawer-cat">Sur mesure</a>
+        </div>
+      </div>
     </div>
+
     <a href="contact.html" class="drawer-cta-btn">DEMANDER UN APERÇU GRATUIT</a>
   </aside>
 
@@ -107,7 +131,6 @@
         </div>
 
         <div class="products-grid">
-          <!-- 01. AUTOUR DE LA TABLE -->
           <article class="product-card" data-category="table" data-keywords="mug gourde dessous de verre dessous de plat table tasse isotherme prenom">
             <div class="product-thumb thumb-table">
               <span class="thumb-pill">01 · AUTOUR DE LA TABLE</span>
@@ -123,7 +146,6 @@
             </div>
           </article>
 
-          <!-- 02. AUTOUR DU VIN -->
           <article class="product-card" data-category="vin" data-keywords="vin sac a bouteille amateur de vin accessoire vin tire bouchon coffret">
             <div class="product-thumb thumb-vin">
               <span class="thumb-pill">02 · AUTOUR DU VIN</span>
@@ -139,7 +161,6 @@
             </div>
           </article>
 
-          <!-- 03. ACCESSOIRES DU QUOTIDIEN -->
           <article class="product-card" data-category="quotidien" data-keywords="porte cles miroir poche jeton de caddie chiffonnette lunettes quotidien">
             <div class="product-thumb thumb-quotidien">
               <span class="thumb-pill">03 · ACCESSOIRES DU QUOTIDIEN</span>
@@ -155,7 +176,6 @@
             </div>
           </article>
 
-          <!-- 04. PAPETERIE ET LECTURE -->
           <article class="product-card" data-category="papeterie" data-keywords="marque page stylo lecture livre papeterie maitresse ecole bureau">
             <div class="product-thumb thumb-papeterie">
               <span class="thumb-pill">04 · PAPETERIE &amp; LECTURE</span>
@@ -171,7 +191,6 @@
             </div>
           </article>
 
-          <!-- 05. MAISON ET DÉCORATION -->
           <article class="product-card" data-category="maison" data-keywords="maison decoration plaque decorative bois boule noel cadre mural">
             <div class="product-thumb thumb-maison">
               <span class="thumb-pill">05 · MAISON &amp; DÉCORATION</span>
@@ -187,7 +206,6 @@
             </div>
           </article>
 
-          <!-- 06. TEXTILES ET ACCESSOIRES -->
           <article class="product-card" data-category="textile" data-keywords="t-shirt tshirt tote bag coussin chaussettes textile sac coton">
             <div class="product-thumb thumb-textile">
               <span class="thumb-pill">06 · TEXTILES &amp; ACCESSOIRES</span>
@@ -203,7 +221,6 @@
             </div>
           </article>
 
-          <!-- 07. ENFANCE ET FAMILLE -->
           <article class="product-card" data-category="enfance" data-keywords="enfant naissance bebe famille coffret souvenir prenom date">
             <div class="product-thumb thumb-enfance">
               <span class="thumb-pill">07 · ENFANCE &amp; FAMILLE</span>
@@ -219,7 +236,6 @@
             </div>
           </article>
 
-          <!-- 08. FOI ET SPIRITUALITÉ -->
           <article class="product-card" data-category="foi" data-keywords="foi spiritualite croix communion bapteme religieux profession de foi">
             <div class="product-thumb thumb-foi">
               <span class="thumb-pill">08 · FOI &amp; SPIRITUALITÉ</span>
@@ -235,7 +251,6 @@
             </div>
           </article>
 
-          <!-- 09. SOUVENIRS ET HOMMAGES -->
           <article class="product-card" data-category="souvenirs" data-keywords="souvenir hommage plaque souvenir commemoratif memoire">
             <div class="product-thumb thumb-souvenirs">
               <span class="thumb-pill">09 · SOUVENIRS &amp; HOMMAGES</span>
@@ -251,7 +266,6 @@
             </div>
           </article>
 
-          <!-- 10. CRÉATIONS SUR MESURE (OCCASIONS & ENTREPRISES) -->
           <article class="product-card" data-category="sur-mesure" data-keywords="sur mesure demande mariage anniversaire retraite entreprise association logo">
             <div class="product-thumb thumb-sur-mesure">
               <span class="thumb-pill">10 · CRÉATIONS SUR MESURE</span>
