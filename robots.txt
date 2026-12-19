@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://TON-DOMAINE.fr/sitemap.xml
+Sitemap: https://www.steecoeurscreation.fr/sitemap.xml

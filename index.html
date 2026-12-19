@@ -1,288 +1,354 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S’tee Cœurs Création | Objets personnalisés dans les Landes</title>
-  <meta name="description" content="Découvrez S’tee Cœurs Création : cadeaux et objets personnalisés, créations artisanales et réalisations sur mesure. Atelier dans les Landes, demandes dans toute la France.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>S’tee Cœurs Création | Objets personnalisés dans les Landes</title>
+<meta name="description" content="Découvrez S’tee Cœurs Création : cadeaux et objets personnalisés, créations artisanales et réalisations sur mesure. Atelier dans les Landes, demandes dans toute la France.">
+<link rel="canonical" href="https://www.steecoeurscreation.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="S’tee Cœurs Création">
+<meta property="og:title" content="S’tee Cœurs Création | Objets personnalisés dans les Landes">
+<meta property="og:description" content="Découvrez S’tee Cœurs Création : cadeaux et objets personnalisés, créations artisanales et réalisations sur mesure. Atelier dans les Landes, demandes dans toute la France.">
+<meta property="og:url" content="https://www.steecoeurscreation.fr/">
+<meta property="og:image" content="https://www.steecoeurscreation.fr/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C42B6E">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"S’tee Cœurs Création","url":"https://www.steecoeurscreation.fr/","email":"contact@steecoeurscreation.fr","image":"https://www.steecoeurscreation.fr/images/partage.jpg","logo":"https://www.steecoeurscreation.fr/images/icon-512.png","description":"Atelier artisanal de personnalisation et de customisation sur tout support : cadeaux et objets personnalisés, créations sur mesure.","address":{"@type":"PostalAddress","addressLocality":"Labastide-d’Armagnac","addressRegion":"Landes","addressCountry":"FR"},"areaServed":[{"@type":"AdministrativeArea","name":"Landes"},{"@type":"Country","name":"France"}],"founder":{"@type":"Person","name":"Béatrice"}}</script>
 </head>
-<body>
+<body class="p-accueil">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-  <div class="top-announcement">
-    <span>Atelier artisanal dans les Landes (Mont-de-Marsan &amp; Cazaubon) · Aperçu visuel avant fabrication · Envoi dans toute la France</span>
+<header class="hd">
+  <div class="wrap hd__haut">
+    <a class="logo" href="index.html" aria-label="S’tee Cœurs Création, retour à l’accueil">
+      <img class="logo__coeur" src="images/logo-coeur.png" width="465" height="480" alt="">
+      <span class="logo__mots"><span class="logo__nom">S’tee Cœurs</span><span class="logo__sous">Création</span></span>
+    </a>
+    <p class="hd__slogan">Personnalisation artisanale sur tout support · Atelier dans les Landes</p>
+    <a class="btn btn--plein hd__cta" href="personnaliser.html#questionnaire">Je personnalise mon projet</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-principale">
+      <span class="burger__barres" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="burger__label">Menu</span>
+    </button>
   </div>
+  <nav class="nav" id="nav-principale" aria-label="Navigation principale">
+    <div class="wrap nav__in">
+      <ul class="nav__liste">
+        <li><a class="nav__lien" href="index.html" aria-current="page">Accueil</a></li>
+        <li class="nav__deroulant">
+          <button class="nav__lien nav__bouton" type="button" aria-expanded="false" aria-controls="menu-creations">Nos créations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu" id="menu-creations">
+            <a class="menu__tout" href="creations/index.html">Toutes les créations <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <ul class="menu__grille"><li><a href="creations/autour-de-la-table.html">Autour de la table</a></li><li><a href="creations/autour-du-vin.html">Autour du vin</a></li><li><a href="creations/accessoires-du-quotidien.html">Accessoires du quotidien</a></li><li><a href="creations/papeterie-et-lecture.html">Papeterie et lecture</a></li><li><a href="creations/maison-et-decoration.html">Maison et décoration</a></li><li><a href="creations/textiles-et-accessoires.html">Textiles et accessoires</a></li><li><a href="creations/enfance-et-famille.html">Enfance et famille</a></li><li><a href="creations/foi-et-spiritualite.html">Foi et spiritualité</a></li><li><a href="creations/souvenirs-et-hommages.html">Souvenirs et hommages</a></li><li><a href="creations/creations-sur-mesure.html">Créations sur mesure</a></li></ul>
+          </div>
+        </li>
+        <li class="nav__deroulant">
+          <button class="nav__lien nav__bouton" type="button" aria-expanded="false" aria-controls="menu-occasions">Les occasions <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu" id="menu-occasions">
+            <a class="menu__tout" href="occasions/index.html">Toutes les occasions <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <ul class="menu__grille"><li><a href="occasions/anniversaire.html">Anniversaire</a></li><li><a href="occasions/naissance-et-bapteme.html">Naissance et baptême</a></li><li><a href="occasions/communion-et-confirmation.html">Communion et confirmation</a></li><li><a href="occasions/mariage-et-pacs.html">Mariage et PACS</a></li><li><a href="occasions/saint-valentin.html">Saint-Valentin</a></li><li><a href="occasions/fete-des-grands-meres.html">Fête des grands-mères</a></li><li><a href="occasions/fete-des-meres.html">Fête des mères</a></li><li><a href="occasions/fete-des-peres.html">Fête des pères</a></li><li><a href="occasions/fete-des-grands-peres.html">Fête des grands-pères</a></li><li><a href="occasions/maitresses-et-nounous.html">Maîtresses, maîtres, ATSEM et nounous</a></li><li><a href="occasions/depart-a-la-retraite.html">Départ à la retraite</a></li><li><a href="occasions/remerciements.html">Remerciements</a></li><li><a href="occasions/noel.html">Noël</a></li><li><a href="occasions/juste-pour-faire-plaisir.html">Juste pour faire plaisir</a></li></ul>
+          </div>
+        </li>
+        <li><a class="nav__lien" href="collections.html">Les collections du moment</a></li>
+        <li><a class="nav__lien" href="entreprises-associations.html">Entreprises et associations</a></li>
+        <li><a class="nav__lien" href="qui-suis-je.html">Qui suis-je ?</a></li>
+        <li><a class="nav__lien" href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn--plein nav__cta" href="personnaliser.html#questionnaire">Je personnalise mon projet</a>
+    </div>
+  </nav>
+</header>
+<main id="contenu">
 
-  <header class="site-header">
-    <div class="header-upper">
-      <div class="container upper-inner">
-        <a href="index.html" class="brand-logo" aria-label="S'tee Coeurs Création Accueil">
-          <span class="logo-oval-frame">
-            <img src="logo-stee-coeurs.png" alt="Logo S'tee Coeurs Création — Atelier dans les Landes">
-          </span>
-          <span class="brand-words">
-            <span class="brand-script">S'tee Coeurs</span>
-            <span class="brand-sub">CRÉATION SUR MESURE</span>
-          </span>
-        </a>
-
-        <form class="header-search" id="searchForm" role="search">
-          <input type="search" id="searchInput" placeholder="Rechercher une création (mug, porte-clés, boule de Noël, tote bag...)">
-          <button type="submit" aria-label="Rechercher">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
-        </form>
-
-        <div class="header-shortcuts">
-          <a href="qui-suis-je.html" class="shortcut-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>L'ATELIER</span>
-          </a>
-          <a href="realisations.html" class="shortcut-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            <span>CRÉATIONS</span>
-          </a>
-          <a href="contact.html" class="shortcut-cta">MON PROJET</a>
-        </div>
-
-        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+<section class="hero-accueil" aria-labelledby="titre-accueil">
+  <div class="wrap hero-accueil__grille">
+    <div class="hero-accueil__texte" data-entree>
+      <h1 id="titre-accueil">Bienvenue dans l’univers de <span class="sans-coupure">S’tee Cœurs Création</span></h1>
+      <p class="accroche-or">Mes créations vous inspirent, vos envies les rendent uniques !</p>
+      <div class="hero-accueil__intro">
+        <p>Ce site vitrine vous invite à découvrir mon univers, mon savoir-faire et mes réalisations artisanales.</p>
+        <p>Les créations présentées sont autant de sources d’inspiration, et non une limite à ce que je peux réaliser pour vous.</p>
+        <p>Un modèle vous plaît ? Je peux le reproduire, l’adapter ou le personnaliser selon vos envies. Vous avez une idée différente ? Imaginons ensemble une création qui vous ressemble.</p>
+        <p>Pour vous accompagner dans cette démarche, un questionnaire de personnalisation est à votre disposition. Il me permettra de mieux cerner vos attentes et de donner vie à votre projet.</p>
+        <p><strong>Parce que chaque personne est unique, chaque création peut l’être aussi.</strong></p>
+      </div>
+      <p class="devise">Découvrir, imaginer, personnaliser… Donnons ensemble vie à vos envies.</p>
+      <div class="boutons">
+        <a class="btn btn--contour" href="creations/index.html">Je découvre les créations</a>
+        <a class="btn btn--plein" href="personnaliser.html#questionnaire">Je personnalise mon projet</a>
       </div>
     </div>
-
-    <nav class="header-bar" aria-label="Navigation principale">
-      <div class="container bar-inner">
-        <div class="bar-links">
-          <a href="index.html" class="active-page">ACCUEIL</a>
-          <a href="realisations.html">NOS CRÉATIONS</a>
-          <a href="#marches">MARCHÉS &amp; ÉVÉNEMENTS</a>
-          <a href="qui-suis-je.html">L'ATELIER</a>
-          <a href="contact.html">CONTACT &amp; SUR MESURE</a>
-        </div>
-        <div class="bar-badge">
-          <span class="pulse-dot"></span> Sans obligation d'achat
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Menu mobile -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="nav-drawer" id="drawer" aria-hidden="true">
-    <div>
-      <div class="drawer-header">
-        <div class="drawer-brand-wrap">
-          <div class="drawer-logo-mini">
-            <img src="logo-stee-coeurs.png" alt="S'tee Coeurs">
-          </div>
-          <span class="drawer-brand">S'tee Coeurs</span>
-        </div>
-        <button class="drawer-close" id="closeDrawer" aria-label="Fermer">&times;</button>
-      </div>
-
-      <nav class="drawer-nav-list">
-        <a href="index.html" class="drawer-link active-page"><span>Accueil</span><span class="chevron">›</span></a>
-        <a href="realisations.html" class="drawer-link"><span>Nos Créations (10 univers)</span><span class="chevron">›</span></a>
-        <a href="#marches" class="drawer-link" id="drawerMarchesLink"><span>Marchés &amp; Événements</span><span class="chevron">›</span></a>
-        <a href="qui-suis-je.html" class="drawer-link"><span>L'Atelier dans les Landes</span><span class="chevron">›</span></a>
-        <a href="contact.html" class="drawer-link"><span>Contact &amp; Devis</span><span class="chevron">›</span></a>
-      </nav>
-
-      <div class="drawer-univers">
-        <span class="drawer-label">Les 10 univers</span>
-        <div class="drawer-pills">
-          <a href="realisations.html?cat=table" class="drawer-cat">Table</a>
-          <a href="realisations.html?cat=vin" class="drawer-cat">Autour du vin</a>
-          <a href="realisations.html?cat=quotidien" class="drawer-cat">Quotidien</a>
-          <a href="realisations.html?cat=papeterie" class="drawer-cat">Papeterie</a>
-          <a href="realisations.html?cat=maison" class="drawer-cat">Maison &amp; Déco</a>
-          <a href="realisations.html?cat=textile" class="drawer-cat">Textiles</a>
-          <a href="realisations.html?cat=enfance" class="drawer-cat">Enfance</a>
-          <a href="realisations.html?cat=foi" class="drawer-cat">Foi</a>
-          <a href="realisations.html?cat=souvenirs" class="drawer-cat">Souvenirs</a>
-          <a href="realisations.html?cat=sur-mesure" class="drawer-cat">Sur mesure</a>
-        </div>
-      </div>
+    <div class="mosaique" data-entree="photo">
+      <a class="mosaique__case mosaique__case--1" href="creations/autour-du-vin.html">
+        <img src="images/creations/bouchons-vin-bois-graves-640.webp" srcset="images/creations/bouchons-vin-bois-graves-640.webp 640w, images/creations/bouchons-vin-bois-graves.webp 1400w" sizes="(max-width: 900px) 50vw, 30vw" width="640" height="800" alt="Quatre bouchons de bouteille en bois gravés « Joyeux Noël », « Santé ! » et « Cuvée de Jules »" fetchpriority="high">
+      </a>
+      <a class="mosaique__case mosaique__case--2" href="creations/accessoires-du-quotidien.html">
+        <img src="images/creations/accroche-sacs-personnalises-640.webp" srcset="images/creations/accroche-sacs-personnalises-640.webp 640w, images/creations/accroche-sacs-personnalises.webp 1400w" sizes="(max-width: 900px) 50vw, 30vw" width="640" height="480" alt="Cinq accroche-sacs personnalisés : « Pas touche à mon sac ! », « Toujours avec style », « Reine du shopping », un faon et des fleurs">
+      </a>
+      <a class="mosaique__case mosaique__case--3" href="creations/accessoires-du-quotidien.html">
+        <img src="images/creations/chiffonnette-lunettes-personnalisee-chat-640.webp" srcset="images/creations/chiffonnette-lunettes-personnalisee-chat-640.webp 640w, images/creations/chiffonnette-lunettes-personnalisee-chat.webp 1400w" sizes="(max-width: 900px) 50vw, 30vw" width="640" height="640" alt="Chiffonnette à lunettes personnalisée avec un chat noir et blanc à lunettes roses et le prénom Nadine">
+      </a>
     </div>
+  </div>
+</section>
 
-    <a href="contact.html" class="drawer-cta-btn">DEMANDER UN APERÇU GRATUIT</a>
-  </aside>
+<section class="section" aria-labelledby="titre-univers">
+  <div class="wrap">
+    <div class="entete-section">
+      <h2 id="titre-univers" class="titre-section">Des créations personnalisées qui vous ressemblent</h2>
+      <p>Dix univers pour trouver l’inspiration, de la table à la décoration, des accessoires du quotidien aux grands moments de la vie.</p>
+    </div>
+    <ul class="vignettes vignettes--10" role="list">
+      <li><a class="vignette" href="creations/autour-de-la-table.html">
+    <span class="vignette__visuel"><span class="vignette__motif"><img src="images/logo-coeur.png" width="465" height="480" alt="" loading="lazy"></span></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Autour de la table</span>
+      <span class="vignette__texte">Mugs, gourdes, dessous de verre, dessous de plat, spatules à raclette, couverts, plateaux</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/autour-du-vin.html">
+    <span class="vignette__visuel"><img src="images/creations/bouchons-vin-bois-graves-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async"></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Autour du vin</span>
+      <span class="vignette__texte">Sacs à bouteille, bouchons, tire-bouchons, coffrets, décapsuleurs</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/accessoires-du-quotidien.html">
+    <span class="vignette__visuel"><img src="images/creations/chiffonnette-lunettes-personnalisee-chat-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Accessoires du quotidien</span>
+      <span class="vignette__texte">Porte-clés, jetons de caddie, chiffonnettes à lunettes, miroirs, accroche-sacs, cendriers de poche</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/papeterie-et-lecture.html">
+    <span class="vignette__visuel"><img src="images/creations/carte-porte-billet-noel-rose-visuel-640.webp" width="640" height="960" alt="" loading="lazy" decoding="async"></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Papeterie et lecture</span>
+      <span class="vignette__texte">Stylos, marque-pages, cartes porte-billet</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/maison-et-decoration.html">
+    <span class="vignette__visuel"><img src="images/creations/boule-noel-personnalisee-mon-premier-noel-640.webp" width="640" height="451" alt="" loading="lazy" decoding="async"></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Maison et décoration</span>
+      <span class="vignette__texte">Ardoises, plaques décoratives, pancartes, objets en bois, boîtes et coffrets, boules de Noël</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/textiles-et-accessoires.html">
+    <span class="vignette__visuel"><img src="images/creations/boucles-oreilles-intemporelles-bois-640.webp" width="640" height="960" alt="" loading="lazy" decoding="async"></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Textiles et accessoires</span>
+      <span class="vignette__texte">T-shirts, tote bags, coussins, chaussettes, boucles d’oreilles</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/enfance-et-famille.html">
+    <span class="vignette__visuel"><span class="vignette__motif"><img src="images/logo-coeur.png" width="465" height="480" alt="" loading="lazy"></span></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Enfance et famille</span>
+      <span class="vignette__texte">Cadeaux de naissance, objets personnalisés pour enfants</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/foi-et-spiritualite.html">
+    <span class="vignette__visuel"><span class="vignette__motif"><img src="images/logo-coeur.png" width="465" height="480" alt="" loading="lazy"></span></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Foi et spiritualité</span>
+      <span class="vignette__texte">Croix, marque-pages religieux, supports de médailles</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/souvenirs-et-hommages.html">
+    <span class="vignette__visuel"><span class="vignette__motif"><img src="images/logo-coeur.png" width="465" height="480" alt="" loading="lazy"></span></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Souvenirs et hommages</span>
+      <span class="vignette__texte">Objets commémoratifs, plaques et souvenirs personnalisés</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+      <li><a class="vignette" href="creations/creations-sur-mesure.html">
+    <span class="vignette__visuel"><span class="vignette__motif"><img src="images/logo-coeur.png" width="465" height="480" alt="" loading="lazy"></span></span>
+    <span class="vignette__corps">
+      <span class="vignette__nom">Créations sur mesure</span>
+      <span class="vignette__texte">Projets spécifiques ne figurant pas au catalogue</span>
+      <span class="vignette__lien">Découvrir <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a></li>
+    </ul>
+  </div>
+</section>
 
-  <main>
-    <!-- ENCART « À LA UNE » (PROCHAIN MARCHÉ — GÉRÉ AUTOMATIQUEMENT PAR SCRIPT.JS) -->
-    <section class="alaune-strip" id="alauneBanner" aria-label="À la une — Prochain marché">
-      <div class="container alaune-inner">
-        <div class="alaune-left">
-          <span class="alaune-badge">À LA UNE · MARCHÉ</span>
-          <p class="alaune-text" id="alauneText">
-            Retrouvez l'atelier <strong>mardi 15 décembre 2026</strong> — Secteur Mont-de-Marsan &amp; Cazaubon (Landes)
-          </p>
-        </div>
-        <a href="#marches" class="alaune-link">Voir toutes les dates ›</a>
-      </div>
-    </section>
-
-    <!-- HERO LUXE & FÉERIQUE -->
-    <section class="hero-christmas">
-      <div class="hero-ambient-glow glow-gold-left" aria-hidden="true"></div>
-      <div class="hero-ambient-glow glow-pink-right" aria-hidden="true"></div>
-      <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
-
-      <div class="container hero-layout">
-        <div class="hero-text">
-          <div class="season-pill-row">
-            <span class="hero-kicker" id="doodleEventBadge">FOCUS NOËL &amp; FÊTES</span>
-            <span class="hero-kicker-all" id="doodleAllLabel">· Atelier dans les Landes (Mont-de-Marsan &amp; Cazaubon)</span>
-          </div>
-          <h1>
-            <span id="doodleHeadlinePrefix">Des créations personnalisées</span><br>
-            <span class="accent-pink" id="doodleHeadlineAccent">qui vous ressemblent.</span>
-          </h1>
-          <p id="doodleSubtitle">
-            Cadeaux uniques, objets du quotidien, décoration et événements familiaux ou professionnels : chaque pièce est personnalisée à la main dans les Landes, avec aperçu visuel avant fabrication et envoi dans toute la France.
-          </p>
-          <div class="hero-buttons">
-            <a href="contact.html" class="btn-hero-primary">
-              <span>PERSONNALISER UN OBJET</span>
-              <span class="btn-arrow">›</span>
-            </a>
-            <a href="realisations.html" class="btn-hero-secondary">Explorer les 10 univers</a>
-          </div>
-        </div>
-
-        <aside class="hero-showcase-card">
-          <div class="showcase-inner-border">
-            <div class="showcase-medallion">
-              <img src="logo-stee-coeurs.png" alt="Médaillon S'tee Coeurs Création">
-            </div>
-            <span class="showcase-tag" id="showcaseTag">COLLECTION DU MOMENT</span>
-            <h2 id="showcaseTitle">Magie de Noël sur mesure</h2>
-            <p id="showcaseDesc">Boules gravées au prénom, chaussettes de Noël et coffrets festifs en rose, doré et blanc nacré.</p>
-            <a href="realisations.html?cat=maison" class="showcase-link">DÉCOUVRIR LA SÉLECTION</a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- LES 10 UNIVERS DE CRÉATION (ISSUS DU DOSSIER SEO) -->
-    <section class="section-categories">
-      <div class="container">
-        <div class="cat-heading">
-          <h2>NOS 10 UNIVERS DE CRÉATION</h2>
-          <p>Cliquez sur une catégorie pour découvrir nos idées cadeaux et objets personnalisables</p>
-        </div>
-
-        <div class="univers-grid-10">
-          <a href="realisations.html?cat=table" class="univers-card card-table">
-            <span class="univers-num">01</span>
-            <h3>Autour de la table</h3>
-            <p>Mugs, gourdes, dessous de verre &amp; dessous de plat personnalisés</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=vin" class="univers-card card-vin">
-            <span class="univers-num">02</span>
-            <h3>Autour du vin</h3>
-            <p>Sacs à bouteille &amp; accessoires personnalisés pour amateurs de vin</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=quotidien" class="univers-card card-quotidien">
-            <span class="univers-num">03</span>
-            <h3>Accessoires du quotidien</h3>
-            <p>Porte-clés, miroirs de poche, jetons de caddie &amp; chiffonnettes</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=papeterie" class="univers-card card-papeterie">
-            <span class="univers-num">04</span>
-            <h3>Papeterie et lecture</h3>
-            <p>Marque-pages &amp; stylos personnalisés au prénom ou message</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=maison" class="univers-card card-maison">
-            <span class="univers-num">05</span>
-            <h3>Maison et décoration</h3>
-            <p>Plaques décoratives, objets en bois &amp; décorations de saison</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=textile" class="univers-card card-textile">
-            <span class="univers-num">06</span>
-            <h3>Textiles et accessoires</h3>
-            <p>T-shirts, tote bags, coussins &amp; chaussettes personnalisées</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=enfance" class="univers-card card-enfance">
-            <span class="univers-num">07</span>
-            <h3>Enfance et famille</h3>
-            <p>Cadeaux de naissance &amp; créations personnalisées pour enfants</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=foi" class="univers-card card-foi">
-            <span class="univers-num">08</span>
-            <h3>Foi et spiritualité</h3>
-            <p>Croix personnalisées, cadeaux de communion &amp; baptême religieux</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=souvenirs" class="univers-card card-souvenirs">
-            <span class="univers-num">09</span>
-            <h3>Souvenirs et hommages</h3>
-            <p>Plaques souvenirs &amp; objets commémoratifs personnalisés</p>
-            <span class="univers-cta">Découvrir ›</span>
-          </a>
-
-          <a href="realisations.html?cat=sur-mesure" class="univers-card card-surmesure">
-            <span class="univers-num">10</span>
-            <h3>Créations sur mesure</h3>
-            <p>Toutes vos envies à la demande, événements &amp; entreprises</p>
-            <span class="univers-cta">Commander ›</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- RUBRIQUE MARCHÉS & ÉVÉNEMENTS LOCAUX (LANDES / MONT-DE-MARSAN / CAZAUBON) -->
-    <section class="section-marches" id="marches">
-      <div class="container">
-        <div class="marches-header">
-          <span class="page-kicker">RENCONTREZ L'ATELIER EN VRAI</span>
-          <h2>Participations aux Marchés &amp; Événements</h2>
-          <p>Venez découvrir la qualité des gravures, toucher les matières et récupérer vos commandes en main propre dans les Landes (secteur Mont-de-Marsan &amp; Cazaubon).</p>
-        </div>
-
-        <div class="marches-grid" id="marchesList">
-          <!-- Rempli automatiquement par script.js à partir de MARCHES_ATELIER -->
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
+<section class="section section--poudre" aria-labelledby="titre-collection">
+  <div class="wrap">
+    <div class="entete-section entete-section--ligne">
       <div>
-        <span class="footer-brand">S'tee Coeurs Création</span>
-        <p>Atelier artisanal dans les Landes (secteur Mont-de-Marsan &amp; Cazaubon) — Expédition dans toute la France.</p>
+        <p class="surtitre">Les collections du moment</p>
+        <h2 id="titre-collection" class="titre-section">La collection de Noël</h2>
       </div>
-      <div class="footer-nav">
-        <a href="realisations.html">Nos Créations</a>
-        <a href="#marches">Marchés</a>
-        <a href="qui-suis-je.html">L'Atelier</a>
-        <a href="contact.html">Contact</a>
-        <span>© 2026 S'tee Coeurs Création</span>
-      </div>
+      <a class="lien-fleche" href="collections.html">Voir toute la collection <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-  </footer>
+    <ul class="bandeau-photos" role="list">
+      <li><a href="collections.html"><img src="images/creations/bouchons-vin-bois-graves-640.webp" width="640" height="800" alt="Quatre bouchons de bouteille en bois gravés « Joyeux Noël », « Santé ! » et « Cuvée de Jules »" loading="lazy" decoding="async"></a></li>
+      <li><a href="collections.html"><img src="images/creations/accroche-sacs-personnalises-640.webp" width="640" height="480" alt="Cinq accroche-sacs personnalisés : « Pas touche à mon sac ! », « Toujours avec style », « Reine du shopping », un faon et des fleurs" loading="lazy" decoding="async"></a></li>
+      <li><a href="collections.html"><img src="images/creations/boule-noel-personnalisee-mon-premier-noel-640.webp" width="640" height="451" alt="Boule de Noël transparente personnalisée « Mon 1er Noël Gaspard 2025 »" loading="lazy" decoding="async"></a></li>
+      <li><a href="collections.html"><img src="images/creations/carte-porte-billet-noel-rose-visuel-640.webp" width="640" height="960" alt="Carte porte-billet de Noël rose et or « Que vos rêves prennent vie » avec un cadeau et un ruban" loading="lazy" decoding="async"></a></li>
+    </ul>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
-  <script src="script.js"></script>
+<section class="section" aria-labelledby="titre-occasions">
+  <div class="wrap">
+    <div class="entete-section">
+      <h2 id="titre-occasions" class="titre-section">Une création pour chaque occasion</h2>
+      <p>Anniversaire, naissance, fête des mères ou simple envie de faire plaisir : trouvez l’idée qui correspond à votre moment.</p>
+    </div>
+    <ul class="pastilles pastilles--grandes" role="list">
+      <li><a class="pastille" href="occasions/anniversaire.html">Anniversaire</a></li>
+      <li><a class="pastille" href="occasions/naissance-et-bapteme.html">Naissance et baptême</a></li>
+      <li><a class="pastille" href="occasions/communion-et-confirmation.html">Communion et confirmation</a></li>
+      <li><a class="pastille" href="occasions/mariage-et-pacs.html">Mariage et PACS</a></li>
+      <li><a class="pastille" href="occasions/saint-valentin.html">Saint-Valentin</a></li>
+      <li><a class="pastille" href="occasions/fete-des-grands-meres.html">Fête des grands-mères</a></li>
+      <li><a class="pastille" href="occasions/fete-des-meres.html">Fête des mères</a></li>
+      <li><a class="pastille" href="occasions/fete-des-peres.html">Fête des pères</a></li>
+      <li><a class="pastille" href="occasions/fete-des-grands-peres.html">Fête des grands-pères</a></li>
+      <li><a class="pastille" href="occasions/maitresses-et-nounous.html">Maîtresses, maîtres, ATSEM et nounous</a></li>
+      <li><a class="pastille" href="occasions/depart-a-la-retraite.html">Départ à la retraite</a></li>
+      <li><a class="pastille" href="occasions/remerciements.html">Remerciements</a></li>
+      <li><a class="pastille" href="occasions/noel.html">Noël</a></li>
+      <li><a class="pastille" href="occasions/juste-pour-faire-plaisir.html">Juste pour faire plaisir</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--poudre" aria-labelledby="titre-etapes">
+  <div class="wrap">
+    <div class="entete-section">
+      <h2 id="titre-etapes" class="titre-section">Comment se passe votre projet ?</h2>
+      <p>De l’inspiration à la création finie, chaque étape se fait avec vous.</p>
+    </div>
+    <ol class="etapes" role="list">
+      <li class="etape">
+        <span class="etape__num">1</span>
+        <span class="etape__icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+        <h3>Je m’inspire</h3>
+        <p>Je parcours les créations et les occasions pour trouver des idées, ou je pars de ma propre envie.</p>
+      </li>
+      <li class="etape">
+        <span class="etape__num">2</span>
+        <span class="etape__icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
+        <h3>Je décris mon projet</h3>
+        <p>Je remplis le questionnaire de personnalisation : occasion, objet, textes, couleurs, quantité et délai.</p>
+      </li>
+      <li class="etape">
+        <span class="etape__num">3</span>
+        <span class="etape__icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <h3>Je valide mon visuel</h3>
+        <p>Béatrice me propose un visuel avant la fabrication. Trois demandes de modification sont incluses.</p>
+      </li>
+      <li class="etape">
+        <span class="etape__num">4</span>
+        <span class="etape__icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+        <h3>Ma création prend vie</h3>
+        <p>Elle est réalisée à l’atelier, puis je la récupère à Labastide-d’Armagnac ou je la reçois chez moi.</p>
+      </li>
+    </ol>
+    <div class="boutons boutons--centre">
+      <a class="btn btn--plein" href="personnaliser.html#questionnaire">Je personnalise mon projet</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-beatrice">
+  <div class="wrap duo">
+    <figure class="duo__photo">
+      <img src="images/atelier/enseigne-stee-coeurs-creation-640.webp" srcset="images/atelier/enseigne-stee-coeurs-creation-640.webp 640w, images/atelier/enseigne-stee-coeurs-creation.webp 1448w" sizes="(max-width: 900px) 92vw, 560px" width="640" height="480" alt="Enseigne S’tee Cœurs Création dans un cadre ovale crème orné de roses" loading="lazy" decoding="async">
+    </figure>
+    <div class="duo__texte">
+      <p class="surtitre">Qui suis-je ?</p>
+      <h2 id="titre-beatrice" class="titre-section">Derrière S’tee Cœurs Création, il y a Béatrice…</h2>
+      <p>Une aventure née d’une passion pour la créativité, la personnalisation et le plaisir de faire plaisir. De la gravure à la découpe, de la sublimation à la personnalisation, j’aime transformer un objet du quotidien en une création qui ne ressemble à aucune autre.</p>
+      <p>Je travaille dans mon atelier, au cœur des Landes, où chaque projet est imaginé et réalisé avec attention, passion et une bonne dose de créativité.</p>
+      <a class="lien-fleche" href="qui-suis-je.html">Découvrir mon histoire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--fuchsia" aria-labelledby="titre-pro">
+  <div class="wrap pro-bandeau">
+    <div>
+      <p class="surtitre surtitre--clair">Entreprises et associations</p>
+      <h2 id="titre-pro" class="titre-section">Des objets à votre logo, à l’unité ou en série</h2>
+      <p>Cadeaux aux collaborateurs, aux partenaires ou aux donateurs, objets pour un club ou un événement : je réalise vos commandes personnalisées avec le même soin qu’une pièce unique.</p>
+    </div>
+    <div class="boutons">
+      <a class="btn btn--blanc" href="entreprises-associations.html">Découvrir l’offre pro</a>
+      <a class="btn btn--contour-clair" href="personnaliser.html?occasion=pro&pour=entreprise#questionnaire">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<section class="section marches" id="marches" aria-labelledby="titre-marches" hidden>
+  <div class="wrap">
+    <div class="entete-section">
+      <h2 id="titre-marches" class="titre-section">Retrouvez-moi sur les marchés</h2>
+      <p>Venez découvrir les créations en vrai, toucher les matières et récupérer vos commandes en main propre.</p>
+    </div>
+    <ul class="marches__liste" role="list"></ul>
+  </div>
+  <script type="application/json" id="donnees-marches">[]</script>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap pied__grille">
+    <div class="pied__marque">
+      <img src="images/logo-coeur-blanc.png" width="465" height="480" alt="" class="pied__logo">
+      <p class="pied__nom">S’tee Cœurs Création</p>
+      <p>Créations personnalisées et artisanales, imaginées et réalisées par Béatrice dans son atelier de Labastide-d’Armagnac (Landes). Retrait à l’atelier ou expédition dans toute la France.</p>
+    </div>
+    <div>
+      <p class="pied__titre">Nos créations</p>
+      <ul><li><a href="creations/autour-de-la-table.html">Autour de la table</a></li><li><a href="creations/autour-du-vin.html">Autour du vin</a></li><li><a href="creations/accessoires-du-quotidien.html">Accessoires du quotidien</a></li><li><a href="creations/papeterie-et-lecture.html">Papeterie et lecture</a></li><li><a href="creations/maison-et-decoration.html">Maison et décoration</a></li><li><a href="creations/textiles-et-accessoires.html">Textiles et accessoires</a></li>
+        <li><a href="creations/index.html">Tous les univers</a></li></ul>
+    </div>
+    <div>
+      <p class="pied__titre">Le site</p>
+      <ul>
+        <li><a href="occasions/index.html">Les occasions</a></li>
+        <li><a href="collections.html">Les collections du moment</a></li>
+        <li><a href="entreprises-associations.html">Entreprises et associations</a></li>
+        <li><a href="qui-suis-je.html">Qui suis-je ?</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="pied__titre">Votre projet</p>
+      <p>Une idée, une envie, une occasion ? Le questionnaire de personnalisation me permet de préparer votre projet avec vous.</p>
+      <a class="btn btn--blanc" href="personnaliser.html#questionnaire">Je personnalise mon projet</a>
+      <p class="pied__mail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:contact@steecoeurscreation.fr">contact@steecoeurscreation.fr</a></p>
+    </div>
+  </div>
+  <div class="wrap pied__bas">
+    <p>© 2026 S’tee Cœurs Création · Labastide-d’Armagnac, Landes</p>
+    <p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+  </div>
+</footer>
+<div class="barre-mobile"><a class="btn btn--plein" href="personnaliser.html#questionnaire">Je personnalise mon projet</a></div>
+<script src="assets/js/site.js" defer></script>
+
 </body>
 </html>
