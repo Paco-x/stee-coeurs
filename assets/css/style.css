@@ -243,6 +243,9 @@ mark { background: #FFF1B8; padding: 0 .2em; }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .duo__photo { margin: 0; border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre-haute); }
 .duo__photo img { width: 100%; }
+.duo__visuel { position: relative; margin-bottom: 28px; }
+.portrait { position: absolute; left: -26px; bottom: -34px; width: clamp(118px, 13vw, 168px); margin: 0; padding: 6px; background: #fff; border-radius: 16px; box-shadow: var(--ombre-haute); transform: rotate(-4deg); }
+.portrait img { width: 100%; border-radius: 11px; }
 .duo__texte .titre-section { margin-bottom: .55em; }
 .duo__texte p:not(.surtitre) { color: var(--encre); }
 
@@ -474,7 +477,8 @@ mark { background: #FFF1B8; padding: 0 .2em; }
 @media (max-width: 900px) {
   .hero-accueil__grille, .duo, .contact, .pro-bandeau { grid-template-columns: 1fr; }
   .mosaique { aspect-ratio: 4 / 3.4; }
-  .duo--hero .duo__photo { order: 2; }
+  .duo--hero .duo__photo, .duo--hero .duo__visuel { order: 2; }
+  .portrait { left: 12px; bottom: -30px; }
   .cartes { grid-template-columns: repeat(2, 1fr); }
   .bandeau-photos { grid-template-columns: repeat(2, 1fr); }
   .visionneuse[open] { grid-template-columns: 1fr; overflow-y: auto; }

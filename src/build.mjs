@@ -621,9 +621,14 @@ page({
       <h1>Derrière S’tee Cœurs Création, il y a Béatrice…</h1>
       <p class="intro-page__texte">${T.BIO_ACCROCHE}</p>
     </div>
-    <figure class="duo__photo" data-entree="photo">
-      <img src="${r}images/atelier/enseigne-stee-coeurs-creation-640.webp" srcset="${r}images/atelier/enseigne-stee-coeurs-creation-640.webp 640w, ${r}images/atelier/enseigne-stee-coeurs-creation.webp 1448w" sizes="(max-width: 900px) 92vw, 560px" width="640" height="480" alt="Enseigne S’tee Cœurs Création dans un cadre ovale crème orné de roses" fetchpriority="high">
-    </figure>
+    <div class="duo__visuel" data-entree="photo">
+      <figure class="duo__photo">
+        <img src="${r}images/atelier/enseigne-stee-coeurs-creation-640.webp" srcset="${r}images/atelier/enseigne-stee-coeurs-creation-640.webp 640w, ${r}images/atelier/enseigne-stee-coeurs-creation.webp 1448w" sizes="(max-width: 900px) 92vw, 560px" width="640" height="480" alt="Enseigne S’tee Cœurs Création dans un cadre ovale crème orné de roses" fetchpriority="high">
+      </figure>
+      <figure class="portrait">
+        <img src="${r}images/atelier/beatrice-portrait.webp" width="400" height="500" alt="Portrait de Béatrice, créatrice de S’tee Cœurs Création, souriante, en pull rose">
+      </figure>
+    </div>
   </div>
 </section>
 <section class="section section--serree">
